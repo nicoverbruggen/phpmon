@@ -51,7 +51,8 @@ struct BlockingFileOperationsTest {
 
     @Test func extension_discovery_leaves_the_main_thread_and_swift_tasks() async {
         let filesystem = RecordingFileSystem(files: [
-            "/opt/homebrew/Library/Taps/shivammathur/homebrew-extensions/Formula/redis@8.4.rb": .fake(.text, "depends_on \"shivammathur/extensions/igbinary@8.4\"")
+            "/opt/homebrew/Library/Taps/shivammathur/homebrew-extensions/Formula/redis@8.4.rb":
+                .fake(.text, "depends_on \"shivammathur/extensions/igbinary@8.4\"")
         ])
         let container = prepare(filesystem)
 
