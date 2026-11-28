@@ -25,7 +25,7 @@ You can also add new domains as links, isolate sites, manage various services, a
 
 PHP Monitor is a universal application that runs natively on Apple Silicon **and** Intel-based Macs.
 
-* A user account that can administer your computer (required for setup + for some functionality, e.g. certificate generation)
+* A user account that can administer your computer (passwordless `sudo` is required for background services work, certificate generation etc.)
 * macOS 13.5 or later
 
 If your machine is still missing Homebrew, PHP, Composer, or even Apple's Command Line Tools, PHP Monitor's onboarding wizard can guide you through the initial setup on first launch.
