@@ -215,9 +215,10 @@ class PrepareValetPhpSupportCommand: BrewCommand {
     private func readVersion(shell: ShellProtocol) async throws -> VersionNumber {
         let output = try await checkedOutput(CommandCatalog.ValetSupport.version(valet: container.paths.valet), shell: shell)
         guard output.range(of: #"^Laravel Valet \d+\.\d+\.\d+$"#, options: .regularExpression) != nil,
-              let version = try? VersionNumber.parse(output) else {
+              let cliVersion = try? VersionNumber.parse(output) else {
             throw ValetPhpSupportError.unrecognizedInstallation
         }
+        let version = await Valet.resolveVersion(reportedByCli: cliVersion, container: container)
         container.valet.version = version
         return version
     }

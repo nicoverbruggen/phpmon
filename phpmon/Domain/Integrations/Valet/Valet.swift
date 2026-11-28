@@ -128,8 +128,13 @@ class Valet {
             .components(separatedBy: "Laravel Valet")[1]
             .trimmingCharacters(in: .whitespaces)
 
-        // Extract the version number
-        self.version = try? VersionNumber.parse(VersionExtractor.from(versionString)!)
+        guard let extracted = VersionExtractor.from(versionString),
+              let cliVersion = try? VersionNumber.parse(extracted) else {
+            self.version = nil
+            return
+        }
+
+        self.version = await Self.resolveVersion(reportedByCli: cliVersion, container: container)
     }
 
     /**

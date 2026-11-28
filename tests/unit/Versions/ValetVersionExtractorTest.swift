@@ -37,4 +37,64 @@ class ValetVersionExtractorTest {
 
         #expect(version.major == 3)
     }
+
+    @Test func composer_v2_installed_version_wins_over_stale_valet_cli_version() async {
+        let container = makeContainer(
+            cliOutput: "Laravel Valet 4.13.0",
+            installedJson: #"{"packages":[{"name":"laravel/valet","version":"v4.14.0"}]}"#
+        )
+
+        await container.valet.updateVersionNumber()
+
+        #expect(container.valet.version == VersionNumber(major: 4, minor: 14, patch: 0))
+    }
+
+    @Test func composer_v1_installed_version_wins_over_stale_valet_cli_version() async {
+        let container = makeContainer(
+            cliOutput: "Laravel Valet 4.13.0",
+            installedJson: #"[{"name":"laravel/valet","version":"4.14.0"}]"#
+        )
+
+        await container.valet.updateVersionNumber()
+
+        #expect(container.valet.version == VersionNumber(major: 4, minor: 14, patch: 0))
+    }
+
+    @Test(arguments: ["dev-main", "4.x-dev", "4.14.0-beta.1", nil])
+    func falls_back_to_cli_version_when_composer_metadata_is_missing_or_non_release(
+        _ composerVersion: String?
+    ) async {
+        let json = composerVersion.map { #"{"packages":[{"name":"laravel/valet","version":"\#($0)"}]}"# }
+        let container = makeContainer(cliOutput: "Laravel Valet 4.13.0", installedJson: json)
+
+        await container.valet.updateVersionNumber()
+
+        #expect(container.valet.version == VersionNumber(major: 4, minor: 13, patch: 0))
+    }
+
+    @Test func broken_valet_cli_still_fails_even_when_installed_json_exists() async {
+        let container = makeContainer(
+            cliOutput: "Composer detected issues in your platform",
+            installedJson: #"{"packages":[{"name":"laravel/valet","version":"v4.14.0"}]}"#
+        )
+
+        await container.valet.updateVersionNumber()
+
+        #expect(container.valet.version == nil)
+    }
+
+    private func makeContainer(cliOutput: String, installedJson: String?) -> Container {
+        let vendorRoot = "/Users/fake/.composer/vendor"
+        var files: [String: FakeFile] = [
+            "/opt/homebrew/bin/valet": .fake(.symlink, "\(vendorRoot)/laravel/valet/valet"),
+            "\(vendorRoot)/laravel/valet/valet": .fake(.binary)
+        ]
+        if let installedJson {
+            files["\(vendorRoot)/composer/installed.json"] = .fake(.text, installedJson)
+        }
+        return Container.fake(
+            shell: ["valet --version": .instant(cliOutput)],
+            files: files
+        )
+    }
 }
