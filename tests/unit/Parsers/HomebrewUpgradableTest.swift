@@ -14,7 +14,7 @@ struct HomebrewUpgradableTest {
     init() throws {
         container = Container.fake(
             shell: [
-                "/opt/homebrew/bin/brew update >/dev/null && /opt/homebrew/bin/brew info --json=v2 --installed"
+                "/opt/homebrew/bin/brew update >/dev/null && /opt/homebrew/bin/brew info --json=v2 --installed --formula"
                 : .instant(try! String(contentsOf: Self.formulaeFileUrl)),
                 "/opt/homebrew/bin/php --ini | grep -E -o '(/[^ ]+\\.ini)'"
                 : .instant("/opt/homebrew/etc/php/8.2/conf.d/php-memory-limits.ini"),

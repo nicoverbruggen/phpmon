@@ -40,7 +40,7 @@ class BrewPhpFormulaeHandler: HandlesBrewPhpFormulae {
         var installedFormulae: [BrewPhpFormulaInfo]?
         formulae.updateCheckFailed = false
 
-        let infoCommand = "\(container.paths.brew) info --json=v2 --installed"
+        let infoCommand = "\(container.paths.brew) info --json=v2 --installed --formula"
         let command = loadOutdated
             ? "\(container.paths.brew) update >/dev/null && \(infoCommand)"
             : infoCommand
@@ -52,8 +52,14 @@ class BrewPhpFormulaeHandler: HandlesBrewPhpFormulae {
             guard process.terminationStatus == 0 else {
                 throw BrewCommandError(error: "Could not check PHP updates.", log: [output.err])
             }
+            // Strip any non-JSON output (progress indicators, etc.) before the JSON object
+            // (workaround for https://github.com/homebrew/brew/issues/20978 on older Homebrew).
+            let jsonString = output.out
+                .components(separatedBy: .newlines)
+                .drop(while: { !$0.trimmingCharacters(in: .whitespaces).hasPrefix("{") })
+                .joined(separator: "\n")
             installedFormulae = try JSONDecoder().decode(
-                BrewPhpFormulaInfo.Response.self, from: Data(output.out.utf8)
+                BrewPhpFormulaInfo.Response.self, from: Data(jsonString.utf8)
             ).formulae
         } catch {
             formulae.updateCheckFailed = true

@@ -181,6 +181,28 @@ struct BrewPhpFormulaeHandlerTest {
         #expect(items.allSatisfy { $0.updateCheck == .unknown })
     }
 
+    @Test func non_json_preamble_and_unrelated_malformed_formulae_do_not_break_php_update_checks() async throws {
+        let info = """
+        ==> Downloading https://formulae.brew.sh/api/formula.jws.json
+        ######################################################################### 100.0%
+        {"formulae":[
+          {"name":"custom-tap-tool"},
+          {
+            "name":"php@8.7", "full_name":"shivammathur/php/php@8.7",
+            "pinned":false, "outdated":false, "revision":1,
+            "versions":{"stable":"8.7.0"},
+            "urls":{"stable":{"url":"https://github.com/php/php-src/archive/\(availableCommit).tar.gz"}}
+          }
+        ]}
+        """
+        let container = makeContainer(info: info)
+        let handler = BrewPhpFormulaeHandler(container)
+        let items = await handler.loadPhpVersions(loadOutdated: true)
+        let formula = try #require(items.first { $0.displayName == "PHP 8.7" })
+        #expect(!handler.formulae.updateCheckFailed)
+        #expect(formula.update == .reinstallSnapshot(installedCommit: installedCommit, availableCommit: availableCommit))
+    }
+
     private func makeContainer(
         pinned: Bool = false,
         installedVersion: String = "8.7.0-dev",
@@ -201,9 +223,9 @@ struct BrewPhpFormulaeHandlerTest {
         """
         let container = Container.fake(
             shell: [
-                "/opt/homebrew/bin/brew update >/dev/null && /opt/homebrew/bin/brew info --json=v2 --installed":
+                "/opt/homebrew/bin/brew update >/dev/null && /opt/homebrew/bin/brew info --json=v2 --installed --formula":
                     .init(items: [.instant(output)], exitCode: infoExitCode),
-                "/opt/homebrew/bin/brew info --json=v2 --installed": .init(items: [.instant(output)], exitCode: infoExitCode),
+                "/opt/homebrew/bin/brew info --json=v2 --installed --formula": .init(items: [.instant(output)], exitCode: infoExitCode),
                 "/opt/homebrew/opt/php@8.7/bin/php --ini | grep -E -o '(/[^ ]+\\.ini)'": .instant(""),
                 "export HOMEBREW_DOWNLOAD_CONCURRENCY=auto; export HOMEBREW_NO_INSTALL_UPGRADE=true; "
                     + "export HOMEBREW_NO_INSTALL_CLEANUP=true; export HOMEBREW_NO_ASK=true; "

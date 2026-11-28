@@ -172,9 +172,9 @@ class TestableConfigurations {
                     : .delayed(0.2, "OK"),
                 "ln -sF ~/.config/valet/valet84.sock ~/.config/valet/valet.sock"
                     : .instant("OK"),
-                "/opt/homebrew/bin/brew info --json=v2 --installed"
+                "/opt/homebrew/bin/brew info --json=v2 --installed --formula"
                     : .instant(ShellStrings.shared.installedFormulae),
-                "/opt/homebrew/bin/brew update >/dev/null && /opt/homebrew/bin/brew info --json=v2 --installed"
+                "/opt/homebrew/bin/brew update >/dev/null && /opt/homebrew/bin/brew info --json=v2 --installed --formula"
                     : .delayed(2.0, ShellStrings.shared.installedFormulae)
             ],
             commandOutput: [
