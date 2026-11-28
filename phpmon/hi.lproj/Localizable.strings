@@ -103,6 +103,7 @@
 "phpman.version.broken" = "यह संस्करण टूट गया प्रतीत होता है, आप मरम्मत का प्रयास कर सकते हैं.";
 "phpman.version.has_update" = "संस्करण %@ स्थापित है, %@ उपलब्ध।";
 "phpman.version.installed" = "संस्करण %@ वर्तमान में स्थापित है।";
+"phpman.version.installed_build" = "%@ को बनाया गया संस्करण अभी इंस्टॉल है।";
 "phpman.version.available_for_installation" = "यह संस्करण स्थापित किया जा सकता है.";
 "phpman.version.unavailable" = "यह संस्करण अस्थायी रूप से अनुपलब्ध है.";
 "phpman.version.automatic_upgrade" = "यह संस्करण एक पुराने संस्करण को अपग्रेड करके स्वचालित रूप से स्थापित किया जाएगा। \n(इस नए संस्करण और पुराने संस्करण दोनों अपग्रेड के बाद उपलब्ध होंगे।)";
@@ -111,6 +112,35 @@
 "phpman.buttons.update" = "अपडेट करें";
 "phpman.buttons.repair" = "मरम्मत";
 "phpman.version.prerelease" = "पूर्व-रिलीज़";
+"phpman.version.nightly" = "नाइटली";
+"phpman.version.alpha" = "alpha";
+"phpman.version.beta" = "beta";
+"phpman.version.rc" = "RC";
+"phpman.version.built" = "बिल्ड: %@";
+"phpman.version.nightly_update" = "अपडेट किया गया nightly बिल्ड उपलब्ध है।";
+"phpman.version.nightly_commits" = "इंस्टॉल किया गया कमिट: %@
+उपलब्ध कमिट: %@";
+"phpman.version.pinned" = "यह पैकेज Homebrew में पिन किया गया है।";
+"phpman.check.failed" = "PHP अपडेट की जाँच नहीं हो सकी। फिर से रीफ़्रेश करें।";
+"phpman.valet.checking" = "Valet में PHP समर्थन की जाँच हो रही है...";
+"phpman.valet.patching" = "अनुरोधित PHP संस्करण Valet में जोड़े जा रहे हैं...";
+"phpman.valet.add.title" = "Valet में PHP %@ जोड़ें?";
+"phpman.valet.add.description" = "Valet %1$@ में अभी PHP %2$@ सूचीबद्ध नहीं है। PHP Monitor इस फ़ाइल में PHP %2$@ जोड़ सकता है:\n%3$@";
+"phpman.valet.add.newer_valet" = "Valet %1$@ उपलब्ध है और शायद पहले से PHP %2$@ को सपोर्ट करता है। अपडेट करने के लिए composer global update laravel/valet चलाएं।";
+"phpman.valet.add.disclaimer" = "इससे संगतता की गारंटी नहीं मिलती। जब आप PHP %@ अनइंस्टॉल करते हैं, तो PHP Monitor अपना जोड़ा हुआ हिस्सा हटा देता है, अगर तब तक फ़ाइल नहीं बदली हो।";
+"phpman.valet.confirm_patch.button" = "बदलाव की अनुमति दें";
+"phpman.valet.cleanup_failed" = "PHP हटा दिया गया, लेकिन उसका अस्थायी Valet समर्थन अपने आप नहीं हटाया जा सका।";
+"phpman.valet.failed.title" = "Valet PHP %@ के लिए तैयार नहीं है";
+"phpman.valet.errors.unknown_installation" = "valet कमांड जिस Valet इंस्टॉलेशन का उपयोग करता है, उसे पहचाना नहीं जा सका।";
+"phpman.valet.errors.unrecognized_source" = "PHP Monitor cli/Valet/Brew.php में Valet की समर्थित PHP संस्करणों की सूची का प्रारूप नहीं पहचानता, इसलिए उसने फ़ाइल नहीं बदली।";
+"phpman.valet.errors.unrecognized_source_detail" = "PHP Monitor Valet में %1$@ नहीं जोड़ सकता, क्योंकि वह इस फ़ाइल में समर्थित PHP संस्करणों की सूची का प्रारूप नहीं पहचानता:\n%2$@\n\nValet के साथ %1$@ का उपयोग करने के लिए, उस फ़ाइल में SUPPORTED_PHP_VERSIONS में खुद %3$@ जोड़ें, या जब कोई नई रिलीज़ समर्थन जोड़े तब Valet अपडेट करें।";
+"phpman.valet.errors.unsupported_version" = "PHP Monitor Valet की समर्थन सूची में केवल नई PHP सीरीज़ जोड़ सकता है।";
+"phpman.valet.errors.source_changed" = "प्रक्रिया के दौरान Valet बदल गया। Composer की अन्य प्रक्रियाएं रोकें और फिर से कोशिश करें।";
+"phpman.valet.errors.source_not_writable" = "Valet की PHP समर्थन सूची में लिखा नहीं जा सकता। सूची में कोई बदलाव नहीं किया गया।";
+"phpman.valet.errors.cancelled" = "Valet का बदलाव रद्द कर दिया गया।";
+"phpman.valet.errors.ownership_changed" = "PHP Monitor के संपादन के बाद Valet की फ़ाइल बदल गई। इसकी समर्थन प्रविष्टियां नहीं बदली गईं।";
+"phpman.valet.errors.prepare_failed" = "Valet में PHP समर्थन तैयार नहीं किया जा सका।";
+"phpman.valet.errors.restore_failed" = "सिंटैक्स जांच विफल होने के बाद Valet को पहले जैसा नहीं किया जा सका।";
 "phpman.steps.installing" = "%@ स्थापित किया जा रहा है";
 "phpman.steps.removing" = "हटाया जा रहा है %@";
 "phpman.steps.reloading" = "PHP संस्करणों को फिर से लोड किया जा रहा है...";
@@ -573,6 +603,8 @@
 "warnings.invalid_shell.manual_fix" = "इसे स्थायी रूप से ठीक करने के लिए एक वैध लॉगिन शेल कॉन्फ़िगर करें (उदाहरण: `chsh -s %@`).";
 "warnings.files_missing.title" = "आपकी PHP स्थापना में महत्वपूर्ण आवश्यक कॉन्फ़िगरेशन फ़ाइलें गायब हैं.";
 "warnings.files_missing.description" = "निम्नलिखित कुंजी कॉन्फ़िगरेशन फ़ाइलें PHP स्थापित करने के बाद मौजूद होनी चाहिए:\n\n• %@\n\nजब ऐसी फ़ाइलें गायब हों, तो आपको उन फ़ाइलों से संबंधित PHP संस्करण पर स्विच करना चाहिए: इससे समस्या हल हो सकती है। यदि यह समाधान नहीं करता है, तो Homebrew के माध्यम से उपयुक्त PHP संस्करण(ओं) को फिर से स्थापित करने की अनुशंसा की जाती है, जिससे गायब कॉन्फ़िगरेशन फ़ाइलें पुनर्स्थापित होंगी। गायब कॉन्फ़िगरेशन फ़ाइलें '502 Bad Gateway' त्रुटियों का कारण हो सकती हैं, भले ही आपने Fix My Valet चलाया हो (यदि आप Valet उपयोग कर रहे हैं)।";
+"warnings.valet_pools_missing.title" = "कुछ PHP संस्करणों के लिए Valet सेट अप नहीं है।";
+"warnings.valet_pools_missing.description" = "Valet जिस भी PHP संस्करण से साइटें चलाता है, उसके लिए एक कॉन्फ़िगरेशन फ़ाइल चाहिए। ये फ़ाइलें मौजूद नहीं हैं:\n\n• %@\n\nPHP Monitor इन्हें Valet के अपने टेम्पलेट से बना सकता है। किसी PHP संस्करण पर स्विच करने से भी उसकी फ़ाइल बन जाती है।";
 "warnings.xdebug_conf_missing.title" = "Xdebug कॉन्फ़िगरेशन अधूरा है";
 "warnings.xdebug_conf_missing.description" = "आपके पास Xdebug स्थापित है, लेकिन कोई मोड निर्दिष्ट नहीं किया गया है। क्या आप चाहते हैं कि PHP Monitor आपकी कॉन्फ़िगरेशन को अपडेट करे? आप इसे मैन्युअल रूप से भी ठीक कर सकते हैं।";
 "warnings.required_taps_missing.title" = "आवश्यक Homebrew टैप मौजूद नहीं हैं";
@@ -720,6 +752,7 @@
 "onboarding_wizard.detail.ready.description" = "अच्छी खबर! आपका सिस्टम अब सही तरीके से कॉन्फ़िगर हो गया है। जारी रखें पर क्लिक करें और PHP Monitor अपनी स्टार्टअप जांचें फिर से चलाएगा। अगर सब ठीक दिखता है, तो आइकन मेनू बार में दिखाई देगा।";
 "onboarding_wizard.command.homebrew.title" = "इसे TERMINAL में चलाएं";
 "onboarding_wizard.command.path.title" = "इसे .zshrc में जोड़ें";
+"onboarding_wizard.command.path.title.fish" = "इसे config.fish में जोड़ें";
 "onboarding_wizard.output.developer_tools_requested" = "डेवलपर टूल्स इंस्टॉलर का अनुरोध किया गया। macOS में वह इंस्टॉलेशन पूरा करें, फिर जारी रखें पर क्लिक करें।";
 "onboarding_wizard.output.homebrew_command_copied" = "Homebrew इंस्टॉलेशन कमांड कॉपी कर लिया गया। इसे Terminal में चलाएं, इंस्टॉलेशन पूरा करें, फिर फिर से जांचें पर क्लिक करें।";
 "onboarding_wizard.output.step_not_resolved" = "यह चरण अभी तक पूरा नहीं हुआ है। कृपया इसे पूरा करें और फिर से प्रयास करें।";
@@ -728,3 +761,4 @@
 "onboarding_wizard.output.valet_admin_access_denied" = "administrator access अस्वीकार कर दिया गया, इसलिए Valet सेटअप आगे जारी नहीं रह सका। फिर से प्रयास करने के लिए Valet इंस्टॉल करें पर क्लिक करें।";
 "privileged_command.reason.onboarding_valet_temporary_sudoers_install" = "Valet के लिए अस्थायी onboarding अनुमतियां इंस्टॉल करें";
 "privileged_command.reason.onboarding_valet_temporary_sudoers_cleanup" = "Valet के लिए अस्थायी onboarding अनुमतियां हटाएं";
+"privileged_command.reason.restore_homebrew_ownership" = "Homebrew के बदलाव से पहले PHP फ़ोल्डरों का स्वामित्व वापस लाएं";

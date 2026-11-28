@@ -61,44 +61,9 @@ nonisolated struct Constants {
     }
 
     /**
-     PHP Monitor supplies a hardcoded list of PHP packages in its own
-     PHP Version Manager.
-
-     This hardcoded list will expire and will need to be modified when
-     the cutoff date occurs, which is when the `php` formula will
-     become PHP 8.5, and a new build will need to be made.
-
-     If users launch an older version of the app, then a warning
-     will be displayed to let them know that certain operations
-     will not work correctly and that they need to update their app.
-
-     It always takes a few days for a new update after GA of the latest
-     release, as it often takes a while for Homebrew to make the
-     new release available and not everyone uses a separate tap.
+     Warn when the bundled list of PHP series may be out of date after the next annual PHP release.
      */
-    static let PhpFormulaeCutoffDate = "2026-11-30" // YYYY-MM-DD
-
-    /**
-     * The PHP versions that are considered pre-release versions.
-     * Past a certain date, an experimental version "graduates"
-     * to a release version and is no longer marked as experimental.
-     */
-    static var ExperimentalPhpVersions: Set<String> {
-        let releaseDates = [
-            "8.6": Date.fromString(PhpFormulaeCutoffDate)
-        ]
-
-        return Set(releaseDates
-            .filter { (_: String, date: Date?) in
-                guard let date else {
-                    return false
-                }
-
-                return date > Date.now
-            }.map { (version: String, _: Date?) in
-                return version
-            })
-    }
+    static let PhpFormulaeCutoffDate = "2027-11-30" // YYYY-MM-DD
 
     /**
      The major versions of Homebrew that are supported.
@@ -114,13 +79,13 @@ nonisolated struct Constants {
         "7.0", "7.1", "7.2", "7.3", "7.4",
         "8.0", "8.1", "8.2", "8.3", "8.4",
         "8.5",
-        "8.6" // DEV
+        "8.6", "8.7"
     ]
 
     /**
-     The PHP versions supported by each version of Valet.
+     Known PHP support by Valet major when the installed list cannot be read.
      */
-    static let ValetSupportedPhpVersionMatrix: [Int: Set] = [
+    static let ValetPhpVersionsWithoutEdits: [Int: Set] = [
         2: // Valet v2 has the broadest legacy support
         [
             "5.6",
@@ -136,10 +101,14 @@ nonisolated struct Constants {
         [
             "7.1", "7.2", "7.3", "7.4",
             "8.0", "8.1", "8.2", "8.3", "8.4",
-            "8.5",
-            "8.6" // DEV
+            "8.5"
         ]
     ]
+
+    /// The switcher also handles newer PHP series with temporary Valet support.
+    static let ValetSupportedPhpVersionMatrix = ValetPhpVersionsWithoutEdits.merging([4: ["8.6", "8.7"]]) {
+        $0.union($1)
+    }
 
     struct Urls {
         // Useful Links

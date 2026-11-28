@@ -103,6 +103,7 @@
 "phpman.version.broken" = "此版本似乎已损坏，您可以尝试修复";
 "phpman.version.has_update" = "已安装 %@ 版本，%@ 可用";
 "phpman.version.installed" = "当前已安装 %@ 版本";
+"phpman.version.installed_build" = "当前安装的版本构建于 %@。";
 "phpman.version.available_for_installation" = "此版本可以安装";
 "phpman.version.unavailable" = "此版本暂时不可用。";
 "phpman.version.automatic_upgrade" = "此版本将在升级旧版本时自动安装。 \n（升级后，新旧两个版本都将可用。）";
@@ -111,6 +112,35 @@
 "phpman.buttons.update" = "更新";
 "phpman.buttons.repair" = "修复";
 "phpman.version.prerelease" = "预发布";
+"phpman.version.nightly" = "每夜构建";
+"phpman.version.alpha" = "alpha";
+"phpman.version.beta" = "beta";
+"phpman.version.rc" = "RC";
+"phpman.version.built" = "构建时间：%@";
+"phpman.version.nightly_update" = "有更新的 nightly 构建可用。";
+"phpman.version.nightly_commits" = "已安装的提交：%@
+可用的提交：%@";
+"phpman.version.pinned" = "此软件包已在 Homebrew 中固定。";
+"phpman.check.failed" = "无法检查 PHP 更新。请尝试再次刷新。";
+"phpman.valet.checking" = "正在检查 Valet 的 PHP 支持情况...";
+"phpman.valet.patching" = "正在将请求的 PHP 版本添加到 Valet...";
+"phpman.valet.add.title" = "将 PHP %@ 添加到 Valet？";
+"phpman.valet.add.description" = "Valet %1$@ 尚未列出 PHP %2$@。PHP Monitor 可以将 PHP %2$@ 添加到此文件：\n%3$@";
+"phpman.valet.add.newer_valet" = "Valet %1$@ 已发布，可能已支持 PHP %2$@。要更新，请运行 composer global update laravel/valet。";
+"phpman.valet.add.disclaimer" = "这不保证兼容性。卸载 PHP %@ 时，如果该文件此后未被更改，PHP Monitor 会移除其添加的内容。";
+"phpman.valet.confirm_patch.button" = "允许更改";
+"phpman.valet.cleanup_failed" = "PHP 已移除，但无法自动移除其临时 Valet 支持。";
+"phpman.valet.failed.title" = "Valet 尚未准备好支持 PHP %@";
+"phpman.valet.errors.unknown_installation" = "无法识别 valet 命令所使用的 Valet 安装。";
+"phpman.valet.errors.unrecognized_source" = "PHP Monitor 无法识别 cli/Valet/Brew.php 中 Valet 支持的 PHP 版本列表的格式，因此没有修改该文件。";
+"phpman.valet.errors.unrecognized_source_detail" = "PHP Monitor 无法将 %1$@ 添加到 Valet，因为它无法识别此文件中支持的 PHP 版本列表的格式：\n%2$@\n\n要在 Valet 中使用 %1$@，请自行将 %3$@ 添加到该文件的 SUPPORTED_PHP_VERSIONS 中，或者在更新的 Valet 版本加入支持后更新 Valet。";
+"phpman.valet.errors.unsupported_version" = "PHP Monitor 只能向 Valet 的支持列表添加更新的 PHP 系列。";
+"phpman.valet.errors.source_changed" = "操作期间 Valet 发生了变化。请停止其他 Composer 操作后重试。";
+"phpman.valet.errors.source_not_writable" = "无法写入 Valet 的 PHP 支持列表。列表未做任何更改。";
+"phpman.valet.errors.cancelled" = "已取消对 Valet 的更改。";
+"phpman.valet.errors.ownership_changed" = "自 PHP Monitor 编辑以来，Valet 的文件已被更改。其支持条目保持不变。";
+"phpman.valet.errors.prepare_failed" = "无法准备 Valet 的 PHP 支持。";
+"phpman.valet.errors.restore_failed" = "语法检查失败后无法还原 Valet。";
 "phpman.steps.installing" = "正在安装 %@";
 "phpman.steps.removing" = "移除 %@";
 "phpman.steps.reloading" = "重载 PHP 版本...";
@@ -573,6 +603,8 @@
 "warnings.invalid_shell.manual_fix" = "要永久修复此问题，请配置一个有效的登录 shell（例如：`chsh -s %@`）。";
 "warnings.files_missing.title" = "您的 PHP 安装缺少所需的重要配置文件";
 "warnings.files_missing.description" = "安装 PHP 后应存在以下关键配置文件：\n\n- %@\n\n当缺少类似文件时，应切换到与这些文件相关的 PHP 版本：这可能会解决问题。如果还不能解决问题，建议再次通过 Homebrew 重新安装相应的 PHP 版本，这样就可以恢复丢失的配置文件。配置文件缺失可能是出现 `502 Bad Gateway` 错误的原因，即使运行了 Fix My Valet(如果使用 Valet)也是如此。";
+"warnings.valet_pools_missing.title" = "部分 PHP 版本尚未配置 Valet。";
+"warnings.valet_pools_missing.description" = "Valet 需要为它用来提供站点的每个 PHP 版本准备一个配置文件。以下文件缺失：\n\n• %@\n\nPHP Monitor 可以根据 Valet 自带的模板创建这些文件。切换到某个 PHP 版本也会创建它的文件。";
 "warnings.xdebug_conf_missing.title" = "Xdebug 配置不完整";
 "warnings.xdebug_conf_missing.description" = "您已安装 Xdebug，但未指定模式。您想让 PHP Monitor 更新您的配置吗？您也可以手动修复此问题。";
 "warnings.required_taps_missing.title" = "缺少必需的 Homebrew tap";
@@ -720,6 +752,7 @@
 "onboarding_wizard.detail.ready.description" = "好消息！您的系统现在已经正确配置完成。点击“继续”，PHP Monitor 将重新运行启动检查。如果一切正常，图标会出现在菜单栏中。";
 "onboarding_wizard.command.homebrew.title" = "在 TERMINAL 中运行此命令";
 "onboarding_wizard.command.path.title" = "将此内容添加到 .zshrc";
+"onboarding_wizard.command.path.title.fish" = "将此内容添加到 config.fish";
 "onboarding_wizard.output.developer_tools_requested" = "已请求开发者工具安装程序。请在 macOS 中完成安装，然后点击“继续”。";
 "onboarding_wizard.output.homebrew_command_copied" = "Homebrew 安装命令已复制。请在 Terminal 中运行它，完成安装后点击“再次检查”。";
 "onboarding_wizard.output.step_not_resolved" = "此步骤尚未完成。请先完成后再试一次。";
@@ -728,3 +761,4 @@
 "onboarding_wizard.output.valet_admin_access_denied" = "管理员访问被拒绝，因此无法继续设置 Valet。请点击“安装 Valet”再试一次。";
 "privileged_command.reason.onboarding_valet_temporary_sudoers_install" = "安装临时 Valet 引导权限";
 "privileged_command.reason.onboarding_valet_temporary_sudoers_cleanup" = "移除临时 Valet 引导权限";
+"privileged_command.reason.restore_homebrew_ownership" = "在 Homebrew 更改之前恢复 PHP 文件夹的所有权";

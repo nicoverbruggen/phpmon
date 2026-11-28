@@ -103,6 +103,7 @@
 "phpman.version.broken" = "Bu sürüm bozuk gibi görünüyor, onarımı deneyebilirsiniz.";
 "phpman.version.has_update" = "Sürüm %@ yüklendi, %@ mevcut.";
 "phpman.version.installed" = "Şu anda %@ sürümü yüklü.";
+"phpman.version.installed_build" = "%@ tarihinde derlenen sürüm yüklü.";
 "phpman.version.available_for_installation" = "Bu sürüm kurulabilir.";
 "phpman.version.unavailable" = "Bu sürüm geçici olarak kullanılamıyor.";
 "phpman.version.automatic_upgrade" = "Bu sürüm, eski bir sürümü yükselterek otomatik olarak yüklenecektir.\n (Hem bu yeni sürüm hem de eski sürüm yükseltme işleminden sonra kullanılabilir olacaktır.)";
@@ -111,6 +112,35 @@
 "phpman.buttons.update" = "Güncelle";
 "phpman.buttons.repair" = "Tamir";
 "phpman.version.prerelease" = "Ön sürüm";
+"phpman.version.nightly" = "gecelik derleme";
+"phpman.version.alpha" = "alpha";
+"phpman.version.beta" = "beta";
+"phpman.version.rc" = "RC";
+"phpman.version.built" = "Derleme: %@";
+"phpman.version.nightly_update" = "Güncellenmiş bir nightly derlemesi mevcut.";
+"phpman.version.nightly_commits" = "Yüklü commit: %@
+Mevcut commit: %@";
+"phpman.version.pinned" = "Bu paket Homebrew içinde sabitlenmiş.";
+"phpman.check.failed" = "PHP güncellemeleri denetlenemedi. Yenilemeyi tekrar deneyin.";
+"phpman.valet.checking" = "Valet PHP desteği denetleniyor...";
+"phpman.valet.patching" = "İstenen PHP sürümleri Valet’e ekleniyor...";
+"phpman.valet.add.title" = "PHP %@ Valet'e eklensin mi?";
+"phpman.valet.add.description" = "Valet %1$@ henüz PHP %2$@ sürümünü listelemiyor. PHP Monitor, PHP %2$@ sürümünü bu dosyaya ekleyebilir:\n%3$@";
+"phpman.valet.add.newer_valet" = "Valet %1$@ kullanılabilir ve PHP %2$@ sürümünü zaten destekliyor olabilir. Güncellemek için composer global update laravel/valet komutunu çalıştırın.";
+"phpman.valet.add.disclaimer" = "Bu, uyumluluğu garanti etmez. PHP %@ kaldırıldığında, dosya o zamandan beri değişmediyse PHP Monitor eklediği girdiyi kaldırır.";
+"phpman.valet.confirm_patch.button" = "Değişikliğe İzin Ver";
+"phpman.valet.cleanup_failed" = "PHP kaldırıldı ancak geçici Valet desteği otomatik olarak kaldırılamadı.";
+"phpman.valet.failed.title" = "Valet, PHP %@ için hazır değil";
+"phpman.valet.errors.unknown_installation" = "valet komutunun kullandığı Valet kurulumu belirlenemedi.";
+"phpman.valet.errors.unrecognized_source" = "PHP Monitor, cli/Valet/Brew.php içindeki Valet'in desteklenen PHP sürümleri listesinin biçimini tanımıyor, bu yüzden dosyayı değiştirmedi.";
+"phpman.valet.errors.unrecognized_source_detail" = "PHP Monitor, %1$@ sürümünü Valet'e ekleyemiyor, çünkü bu dosyadaki desteklenen PHP sürümleri listesinin biçimini tanımıyor:\n%2$@\n\n%1$@ sürümünü Valet ile kullanmak için bu dosyadaki SUPPORTED_PHP_VERSIONS listesine %3$@ girdisini kendiniz ekleyin veya daha yeni bir sürüm destek eklediğinde Valet'i güncelleyin.";
+"phpman.valet.errors.unsupported_version" = "PHP Monitor, Valet'in destek listesine yalnızca daha yeni PHP serileri ekleyebilir.";
+"phpman.valet.errors.source_changed" = "İşlem sırasında Valet değişti. Diğer Composer işlemlerini durdurup tekrar deneyin.";
+"phpman.valet.errors.source_not_writable" = "Valet'in PHP destek listesine yazılamıyor. Listede değişiklik yapılmadı.";
+"phpman.valet.errors.cancelled" = "Valet değişikliği iptal edildi.";
+"phpman.valet.errors.ownership_changed" = "PHP Monitor düzenledikten sonra Valet dosyası değişti. Destek girdilerine dokunulmadı.";
+"phpman.valet.errors.prepare_failed" = "Valet PHP desteği hazırlanamadı.";
+"phpman.valet.errors.restore_failed" = "Sözdizimi denetimi başarısız olduktan sonra Valet geri yüklenemedi.";
 "phpman.steps.installing" = "%@ yükleniyor";
 "phpman.steps.removing" = "%@ siliniyor";
 "phpman.steps.reloading" = "PHP sürümleri yeniden yükleniyor...";
@@ -573,6 +603,8 @@
 "warnings.invalid_shell.manual_fix" = "Bunu kalıcı olarak düzeltmek için geçerli bir giriş kabuğu yapılandırın (örneğin: `chsh -s %@`).";
 "warnings.files_missing.title" = "PHP kurulumunuzda önemli yapılandırma dosyaları eksik.";
 "warnings.files_missing.description" = "PHP'i kurduktan sonra aşağıdaki ana yapılandırma dosyalarının mevcut olması gerekir:\n\n• %@\n\nBu tür dosyalar eksik olduğunda, ilgili PHP sürümüne geçmelisiniz: bu sorun çözebilir. Sorun çözülmezse, uygun PHP sürümlerini Homebrew üzerinden yeniden yüklemeniz önerilir; bu, eksik yapılandırma dosyalarını geri getirecektir. Eksik yapılandırma dosyaları, Valet'i Düzelt'i çalıştırdıktan sonra bile (Valet kullanıyorsanız) '502 Bad Gateway' hatalarına neden olabilir.";
+"warnings.valet_pools_missing.title" = "Valet bazı PHP sürümleri için ayarlanmamış.";
+"warnings.valet_pools_missing.description" = "Valet, siteleri sunduğu her PHP sürümü için bir yapılandırma dosyasına ihtiyaç duyar. Şu dosyalar eksik:\n\n• %@\n\nPHP Monitor bunları Valet'in kendi şablonundan oluşturabilir. Bir PHP sürümüne geçmek de o sürümün dosyasını oluşturur.";
 "warnings.xdebug_conf_missing.title" = "Xdebug yapılandırması eksik";
 "warnings.xdebug_conf_missing.description" = "Xdebug yüklü, ancak bir mod belirtilmemiş. PHP Monitor'ın yapılandırmanızı güncellemesini ister misiniz? Bunu ayrıca manuel olarak da düzeltebilirsiniz.";
 "warnings.required_taps_missing.title" = "Gerekli Homebrew tap'leri eksik";
@@ -720,6 +752,7 @@
 "onboarding_wizard.detail.ready.description" = "Güzel haber! Sisteminiz artık doğru şekilde yapılandırıldı. Devam Et'e tıklayın; PHP Monitor başlangıç kontrollerini yeniden çalıştıracak. Her şey yolundaysa simge menü çubuğunda görünecektir.";
 "onboarding_wizard.command.homebrew.title" = "BUNU TERMINAL'DE ÇALIŞTIRIN";
 "onboarding_wizard.command.path.title" = "BUNU .zshrc'YE EKLEYIN";
+"onboarding_wizard.command.path.title.fish" = "BUNU config.fish'E EKLEYIN";
 "onboarding_wizard.output.developer_tools_requested" = "Geliştirici araçları yükleyicisi istendi. macOS'ta bu kurulumu tamamlayın, ardından Devam Et'e tıklayın.";
 "onboarding_wizard.output.homebrew_command_copied" = "Homebrew yükleme komutu kopyalandı. Bunu Terminal'de çalıştırın, kurulumu tamamlayın ve ardından Yeniden Kontrol Et'e tıklayın.";
 "onboarding_wizard.output.step_not_resolved" = "Bu adım henüz tamamlanmadı. Lütfen tamamlayıp tekrar deneyin.";
@@ -728,3 +761,4 @@
 "onboarding_wizard.output.valet_admin_access_denied" = "Yönetici erişimi reddedildiği için Valet kurulumu devam edemedi. Tekrar denemek için Valet'i Yükle'ye tıklayın.";
 "privileged_command.reason.onboarding_valet_temporary_sudoers_install" = "Valet için geçici onboarding izinlerini yükle";
 "privileged_command.reason.onboarding_valet_temporary_sudoers_cleanup" = "Valet için geçici onboarding izinlerini kaldır";
+"privileged_command.reason.restore_homebrew_ownership" = "Homebrew değiştirmeden önce PHP klasörlerinin sahipliğini geri yükle";

@@ -22,11 +22,16 @@ struct BrewPhpFormula: Equatable, Sendable {
     /// The version of the formula that is currently installed.
     let installedVersion: String?
 
-    /// The upgrade that is currently available, if it exists.
-    let upgradeVersion: String?
+    /// The result of checking this installation for updates.
+    let updateCheck: BrewPhpUpdateCheck
 
-    /// Whether this formula is a stable version of PHP.
-    let prerelease: Bool
+    let isPinned: Bool
+
+    let releaseStatus: PhpReleaseStatus
+    let buildDate: String?
+
+    /// The series installed automatically by an available main-formula upgrade.
+    let mainPhpUpgradeVersion: String?
 
     /// Whether this formula's associated Homebrew file exists.
     var hasFormulaFile: Bool = false
@@ -36,46 +41,70 @@ struct BrewPhpFormula: Equatable, Sendable {
         return installedVersion != nil
     }
 
+    var formattedBuildDate: String? {
+        guard case .prerelease = releaseStatus, let buildDate else {
+            return nil
+        }
+        let parser = DateFormatter()
+        parser.locale = Locale(identifier: "en_US_POSIX")
+        parser.dateFormat = "MMM d yyyy HH:mm:ss"
+        if let date = parser.date(from: buildDate) {
+            return date.formatted(date: .abbreviated, time: .omitted)
+        }
+        return buildDate
+    }
+
     init(
         _ container: Container,
         name: String,
         displayName: String,
         installedVersion: String?,
-        upgradeVersion: String?,
-        prerelease: Bool = false
+        updateCheck: BrewPhpUpdateCheck = .unknown,
+        releaseStatus: PhpReleaseStatus = .unknown,
+        isPinned: Bool = false,
+        mainPhpUpgradeVersion: String? = nil,
+        buildDate: String? = nil
     ) {
         self.container = container
         self.name = name
         self.displayName = displayName
         self.installedVersion = installedVersion
-        self.upgradeVersion = upgradeVersion
-        self.prerelease = prerelease
+        self.updateCheck = updateCheck
+        self.isPinned = isPinned
+        self.releaseStatus = releaseStatus
+        self.buildDate = buildDate
+        self.mainPhpUpgradeVersion = mainPhpUpgradeVersion
         self.hasFormulaFile = checkFormulaFile()
     }
 
     /// Whether the formula can be upgraded.
     var hasUpgrade: Bool {
-        return upgradeVersion != nil
+        return update != nil && !isPinned
     }
 
     /// Whether this formula alias is different.
     var hasUpgradedFormulaAlias: Bool {
-        return self.shortVersion == container.phpEnvs.homebrewBrewPhpAlias
-        && container.phpEnvs.homebrewBrewPhpAlias != container.phpEnvs.brewPhpAlias
+        return mainPhpUpgradeVersion != nil && self.shortVersion == mainPhpUpgradeVersion
+            && mainPhpUpgradeVersion != container.phpEnvs.brewPhpAlias
     }
 
     // `nonisolated`: pure version comparison read by off-main brew command orchestration.
-    nonisolated var unavailableAfterUpgrade: Bool {
-        if installedVersion == nil || upgradeVersion == nil {
-            return false
+    nonisolated var seriesToRestoreAfterUpgrade: String? {
+        guard name.split(separator: "/").last == "php",
+              let installedVersion, case let .upgrade(version) = update,
+              let installed = try? VersionNumber.parse(installedVersion),
+              let upgrade = try? VersionNumber.parse(version),
+              upgrade.short != installed.short else {
+            return nil
         }
+        return installed.short
+    }
 
-        if let installed = try? VersionNumber.parse(self.installedVersion!),
-           let upgrade = try? VersionNumber.parse(self.upgradeVersion!) {
-            return upgrade.short != installed.short
+    nonisolated var update: BrewPhpUpdate? {
+        if case let .available(update) = updateCheck {
+            return update
         }
-
-        return false
+        return nil
     }
 
     /// The associated Homebrew folder with this PHP formula.
@@ -96,7 +125,7 @@ struct BrewPhpFormula: Equatable, Sendable {
             return self.displayName.replacing("PHP ", with: "")
         }
 
-        return VersionNumber.make(from: version)?.short ?? nil
+        return (try? VersionNumber.parse(version))?.short
     }
 
     /// A quick variable that you can check to see if the install is unhealthy.
@@ -140,8 +169,11 @@ struct BrewPhpFormula: Equatable, Sendable {
         return lhs.name == rhs.name
             && lhs.displayName == rhs.displayName
             && lhs.installedVersion == rhs.installedVersion
-            && lhs.upgradeVersion == rhs.upgradeVersion
-            && lhs.prerelease == rhs.prerelease
+            && lhs.updateCheck == rhs.updateCheck
+            && lhs.isPinned == rhs.isPinned
+            && lhs.releaseStatus == rhs.releaseStatus
+            && lhs.buildDate == rhs.buildDate
+            && lhs.mainPhpUpgradeVersion == rhs.mainPhpUpgradeVersion
             && lhs.hasFormulaFile == rhs.hasFormulaFile
     }
 }

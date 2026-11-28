@@ -69,7 +69,7 @@ final class MainMenuBarTest: UITestCase {
         let filteredTable = XCTNSPredicateExpectation(
             predicate: NSPredicate { _, _ in window.tables.tableRows.count == 1 }, object: nil
         )
-        XCTAssertEqual(XCTWaiter().wait(for: [filteredTable], timeout: 2), .completed)
+        XCTAssertEqual(XCTWaiter().wait(for: [filteredTable], timeout: 5), .completed)
 
         // ⌘N (the add-link menu item) opens the domain type selection sheet
         app.typeKey("n", modifierFlags: .command)

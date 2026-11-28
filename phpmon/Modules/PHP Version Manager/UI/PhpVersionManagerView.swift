@@ -214,15 +214,17 @@ struct PhpVersionManagerView: View {
             .focusable(false)
             .disabled(self.status.busy)
 
-            Text("phpman.refresh.button.description".localizedForSwiftUI)
+            Text((formulae.updateCheckFailed
+                  ? "phpman.check.failed"
+                  : "phpman.refresh.button.description").localizedForSwiftUI)
                 .foregroundColor(.gray)
                 .font(.system(size: 11))
         }
         .padding(10)
     }
 
-    private var prereleaseBadge: some View {
-        Text("phpman.version.prerelease".localized.uppercased())
+    private func prereleaseBadge(for kind: PhpPrerelease?) -> some View {
+        Text((kind?.label ?? "phpman.version.prerelease".localized).uppercased())
             .font(.system(size: 9))
             .padding(.horizontal, 5)
             .padding(.vertical, 1)
@@ -277,8 +279,8 @@ struct PhpVersionManagerView: View {
             HStack {
                 Text(formula.displayName).bold()
 
-                if formula.prerelease {
-                    prereleaseBadge
+                if case let .prerelease(kind) = formula.releaseStatus {
+                    prereleaseBadge(for: kind)
                 }
             }
 
@@ -286,21 +288,33 @@ struct PhpVersionManagerView: View {
                 Text("phpman.version.automatic_upgrade".localized(formula.shortVersion!))
                     .font(.system(size: 11))
                     .foregroundColor(.gray)
-            } else if formula.isInstalled && formula.hasUpgrade {
-                Text("phpman.version.has_update".localized(
-                    formula.installedVersion!,
-                    formula.upgradeVersion!
-                ))
-                .font(.system(size: 11))
-                .foregroundColor(.gray)
-            } else if formula.isInstalled && formula.installedVersion != nil {
-                Text("phpman.version.installed".localized(formula.installedVersion!))
+            } else if formula.isPinned {
+                Text("phpman.version.pinned".localizedForSwiftUI)
+                    .font(.system(size: 11))
+                    .foregroundColor(.gray)
+            } else if formula.isInstalled, let update = formula.update {
+                updateDescription(update, installedVersion: formula.installedVersion!)
+                    .font(.system(size: 11))
+                    .foregroundColor(.gray)
+            } else if let date = formula.formattedBuildDate {
+                Text("phpman.version.installed_build".localized(date))
+                    .font(.system(size: 11))
+                    .foregroundColor(.gray)
+            } else if let version = formula.installedVersion {
+                Text("phpman.version.installed".localized(version))
                     .font(.system(size: 11))
                     .foregroundColor(.gray)
             } else if !formula.hasFormulaFile {
                 unavailableFormula()
             } else {
                 Text("phpman.version.available_for_installation".localizedForSwiftUI)
+                    .font(.system(size: 11))
+                    .foregroundColor(.gray)
+            }
+
+            if case .prerelease = formula.releaseStatus, let date = formula.buildDate,
+               formula.update != nil || formula.isPinned || formula.hasUpgradedFormulaAlias {
+                Text("phpman.version.built".localized(date))
                     .font(.system(size: 11))
                     .foregroundColor(.gray)
             }
@@ -340,4 +354,17 @@ struct PhpVersionManagerView: View {
         formulae: Brew.shared.formulae,
         handler: FakeBrewFormulaeHandler(formulae: Brew.shared.formulae)
     ).frame(width: 600, height: 600)
+}
+
+extension PhpVersionManagerView {
+    @ViewBuilder
+    private func updateDescription(_ update: BrewPhpUpdate, installedVersion: String) -> some View {
+        switch update {
+        case let .upgrade(version), let .reinstallRelease(version):
+            Text("phpman.version.has_update".localized(installedVersion, version))
+        case let .reinstallSnapshot(installedCommit, availableCommit):
+            Text("phpman.version.nightly_update".localizedForSwiftUI)
+                .help("phpman.version.nightly_commits".localized(String(installedCommit.prefix(12)), String(availableCommit.prefix(12))))
+        }
+    }
 }

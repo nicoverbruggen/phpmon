@@ -103,6 +103,7 @@
 "phpman.version.broken" = "এই সংস্করণটি ভাঙা বলে মনে হচ্ছে, আপনি মেরামতের চেষ্টা করতে পারেন।";
 "phpman.version.has_update" = "সংস্করণ %@ ইনস্টল করা হয়েছে, %@ উপলব্ধ।";
 "phpman.version.installed" = "সংস্করণ %@ বর্তমানে ইনস্টল করা আছে।";
+"phpman.version.installed_build" = "%@ তারিখে তৈরি সংস্করণটি বর্তমানে ইনস্টল করা আছে।";
 "phpman.version.available_for_installation" = "এই সংস্করণটি ইনস্টল করা যেতে পারে।";
 "phpman.version.unavailable" = "এই সংস্করণটি সাময়িকভাবে অনুপলব্ধ।";
 "phpman.version.automatic_upgrade" = "এই সংস্করণটি পুরোনো সংস্করণ আপগ্রেড করে স্বয়ংক্রিয়ভাবে ইনস্টল হবে। (উভয় নতুন ও পুরনো সংস্করণই আপগ্রেডের পরে উপলব্ধ থাকবে।)";
@@ -111,6 +112,35 @@
 "phpman.buttons.update" = "আপডেট";
 "phpman.buttons.repair" = "মেরামত";
 "phpman.version.prerelease" = "প্রি-রিলিজ";
+"phpman.version.nightly" = "নাইটলি";
+"phpman.version.alpha" = "alpha";
+"phpman.version.beta" = "beta";
+"phpman.version.rc" = "RC";
+"phpman.version.built" = "বিল্ড: %@";
+"phpman.version.nightly_update" = "হালনাগাদ nightly বিল্ড উপলব্ধ।";
+"phpman.version.nightly_commits" = "ইনস্টল করা কমিট: %@
+উপলব্ধ কমিট: %@";
+"phpman.version.pinned" = "এই প্যাকেজটি Homebrew-তে পিন করা আছে।";
+"phpman.check.failed" = "PHP আপডেট পরীক্ষা করা যায়নি। আবার রিফ্রেশ করুন।";
+"phpman.valet.checking" = "Valet-এর PHP সমর্থন পরীক্ষা করা হচ্ছে...";
+"phpman.valet.patching" = "অনুরোধ করা PHP সংস্করণগুলি Valet-এ যোগ করা হচ্ছে...";
+"phpman.valet.add.title" = "Valet-এ PHP %@ যোগ করবেন?";
+"phpman.valet.add.description" = "Valet %1$@ এখনও PHP %2$@ তালিকায় রাখেনি। PHP Monitor এই ফাইলে PHP %2$@ যোগ করতে পারে:\n%3$@";
+"phpman.valet.add.newer_valet" = "Valet %1$@ পাওয়া যাচ্ছে এবং এটি হয়তো ইতিমধ্যে PHP %2$@ সমর্থন করে। আপডেট করতে composer global update laravel/valet চালান।";
+"phpman.valet.add.disclaimer" = "এটি সামঞ্জস্যের নিশ্চয়তা দেয় না। আপনি PHP %@ আনইনস্টল করলে PHP Monitor যা যোগ করেছিল তা সরিয়ে দেয়, যদি এর মধ্যে ফাইলটি পরিবর্তিত না হয়।";
+"phpman.valet.confirm_patch.button" = "পরিবর্তনের অনুমতি দিন";
+"phpman.valet.cleanup_failed" = "PHP সরানো হয়েছে, কিন্তু এর অস্থায়ী Valet সমর্থন স্বয়ংক্রিয়ভাবে সরানো যায়নি।";
+"phpman.valet.failed.title" = "Valet PHP %@-এর জন্য প্রস্তুত নয়";
+"phpman.valet.errors.unknown_installation" = "valet কমান্ড কোন Valet ইনস্টলেশন ব্যবহার করে তা শনাক্ত করা যায়নি।";
+"phpman.valet.errors.unrecognized_source" = "PHP Monitor cli/Valet/Brew.php-এ Valet-এর সমর্থিত PHP সংস্করণের তালিকার বিন্যাস চিনতে পারছে না, তাই ফাইলটি পরিবর্তন করেনি।";
+"phpman.valet.errors.unrecognized_source_detail" = "PHP Monitor Valet-এ %1$@ যোগ করতে পারছে না, কারণ এটি এই ফাইলে সমর্থিত PHP সংস্করণের তালিকার বিন্যাস চিনতে পারছে না:\n%2$@\n\nValet-এর সাথে %1$@ ব্যবহার করতে, ওই ফাইলের SUPPORTED_PHP_VERSIONS-এ নিজে %3$@ যোগ করুন, অথবা নতুন কোনো রিলিজ সমর্থন যোগ করলে Valet আপডেট করুন।";
+"phpman.valet.errors.unsupported_version" = "PHP Monitor শুধু নতুন PHP সিরিজ দিয়ে Valet-এর সমর্থন তালিকা বাড়াতে পারে।";
+"phpman.valet.errors.source_changed" = "কাজ চলাকালীন Valet পরিবর্তিত হয়েছে। Composer-এর অন্যান্য কাজ বন্ধ করে আবার চেষ্টা করুন।";
+"phpman.valet.errors.source_not_writable" = "Valet-এর PHP সমর্থন তালিকায় লেখা যাচ্ছে না। তালিকায় কোনো পরিবর্তন করা হয়নি।";
+"phpman.valet.errors.cancelled" = "Valet-এর পরিবর্তন বাতিল করা হয়েছে।";
+"phpman.valet.errors.ownership_changed" = "PHP Monitor সম্পাদনা করার পর Valet-এর ফাইল পরিবর্তিত হয়েছে। এর সমর্থন এন্ট্রিগুলো অপরিবর্তিত রাখা হয়েছে।";
+"phpman.valet.errors.prepare_failed" = "Valet-এর PHP সমর্থন প্রস্তুত করা যায়নি।";
+"phpman.valet.errors.restore_failed" = "সিনট্যাক্স পরীক্ষা ব্যর্থ হওয়ার পর Valet আগের অবস্থায় ফেরানো যায়নি।";
 "phpman.steps.installing" = "%@ ইনস্টল করা হচ্ছে";
 "phpman.steps.removing" = "অপসারণ হচ্ছে %@";
 "phpman.steps.reloading" = "PHP সংস্করণগুলো পুনরায় লোড করা হচ্ছে...";
@@ -573,6 +603,8 @@
 "warnings.invalid_shell.manual_fix" = "এটি স্থায়ীভাবে ঠিক করতে একটি বৈধ লগইন শেল কনফিগার করুন (উদাহরণ: `chsh -s %@`).";
 "warnings.files_missing.title" = "আপনার PHP ইনস্টলেশনটি গুরুত্বপূর্ণ প্রয়োজনীয় কনফিগারেশন ফাইলগুলো অনুপস্থিত।";
 "warnings.files_missing.description" = "নিম্নলিখিত কী কনফিগারেশন ফাইলগুলি PHP ইনস্টল করার পরে উপস্থিত থাকা উচিত:\n\n• %@\n\nযদি এই ধরনের ফাইল অনুপস্থিত থাকে, তাহলে আপনাকে সেই ফাইলগুলির সাথে যুক্ত PHP সংস্করণে স্যুইচ করা উচিত: এতে সমস্যাটি সমাধান হতে পারে। যদি এটি সমস্যা ঠিক না করে, তবে Homebrew ব্যবহার করে উপযুক্ত PHP সংস্করণ(গুলি) পুনরায় ইনস্টল করার পরামর্শ দেওয়া হয়, যা অনুপস্থিত কনফিগারেশন ফাইলগুলোকে পুনরুদ্ধার করবে। অনুপস্থিত কনফিগারেশন ফাইলগুলিই হতে পারে কেন আপনি '502 Bad Gateway' ত্রুটি পাচ্ছেন, এমনকি Fix My Valet চালানোর পরেও (যদি আপনি Valet ব্যবহার করেন)।";
+"warnings.valet_pools_missing.title" = "কিছু PHP সংস্করণের জন্য Valet সেট আপ করা নেই।";
+"warnings.valet_pools_missing.description" = "Valet যে প্রতিটি PHP সংস্করণ দিয়ে সাইট চালায়, তার জন্য একটি কনফিগারেশন ফাইল দরকার। এই ফাইলগুলো নেই:\n\n• %@\n\nPHP Monitor এগুলো Valet-এর নিজস্ব টেমপ্লেট থেকে তৈরি করতে পারে। কোনো PHP সংস্করণে স্যুইচ করলেও তার ফাইল তৈরি হয়।";
 "warnings.xdebug_conf_missing.title" = "Xdebug কনফিগারেশন অসম্পূর্ণ";
 "warnings.xdebug_conf_missing.description" = "আপনার কাছে Xdebug ইনস্টল করা আছে, কিন্তু কোনো মোড নির্দিষ্ট করা হয়নি। আপনি কি PHP Monitor কে আপনার কনফিগারেশন আপডেট করতে চান? এছাড়াও আপনি এটি ম্যানুয়ালি ঠিক করতে পারেন।";
 "warnings.required_taps_missing.title" = "প্রয়োজনীয় Homebrew ট্যাপ অনুপস্থিত";
@@ -720,6 +752,7 @@
 "onboarding_wizard.detail.ready.description" = "সুসংবাদ! আপনার সিস্টেম এখন সঠিকভাবে কনফিগার হয়েছে। চালিয়ে যান-এ ক্লিক করুন এবং PHP Monitor আবার তার স্টার্টআপ যাচাই চালাবে। সবকিছু ঠিক থাকলে আইকনটি মেনু বারে দেখা যাবে।";
 "onboarding_wizard.command.homebrew.title" = "এটি TERMINAL-এ চালান";
 "onboarding_wizard.command.path.title" = "এটি .zshrc-এ যোগ করুন";
+"onboarding_wizard.command.path.title.fish" = "এটি config.fish-এ যোগ করুন";
 "onboarding_wizard.output.developer_tools_requested" = "ডেভেলপার টুলস ইনস্টলার অনুরোধ করা হয়েছে। macOS-এ সেই ইনস্টলেশন সম্পূর্ণ করুন, তারপর চালিয়ে যান-এ ক্লিক করুন।";
 "onboarding_wizard.output.homebrew_command_copied" = "Homebrew ইনস্টলেশন কমান্ড কপি করা হয়েছে। এটি Terminal-এ চালান, ইনস্টলেশন সম্পূর্ণ করুন, তারপর আবার পরীক্ষা করুন-এ ক্লিক করুন।";
 "onboarding_wizard.output.step_not_resolved" = "এই ধাপটি এখনও সম্পূর্ণ হয়নি। অনুগ্রহ করে এটি সম্পূর্ণ করে আবার চেষ্টা করুন।";
@@ -728,3 +761,4 @@
 "onboarding_wizard.output.valet_admin_access_denied" = "administrator access প্রত্যাখ্যান করা হয়েছে, তাই Valet সেটআপ চালিয়ে যাওয়া যায়নি। আবার চেষ্টা করতে Valet ইনস্টল করুন-এ ক্লিক করুন।";
 "privileged_command.reason.onboarding_valet_temporary_sudoers_install" = "Valet-এর জন্য অস্থায়ী onboarding অনুমতিগুলো ইনস্টল করুন";
 "privileged_command.reason.onboarding_valet_temporary_sudoers_cleanup" = "Valet-এর জন্য অস্থায়ী onboarding অনুমতিগুলো সরান";
+"privileged_command.reason.restore_homebrew_ownership" = "Homebrew পরিবর্তন করার আগে PHP ফোল্ডারের মালিকানা ফিরিয়ে আনুন";

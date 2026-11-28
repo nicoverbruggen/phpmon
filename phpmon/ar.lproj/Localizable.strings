@@ -103,6 +103,7 @@
 "phpman.version.broken" = "يبدو أن هذا الإصدار معطوب، يمكنك محاولة إصلاحه.";
 "phpman.version.has_update" = "الإصدار %@ مثبت، المتوفر هو %@.";
 "phpman.version.installed" = "الإصدار %@ مثبت حاليًا.";
+"phpman.version.installed_build" = "الإصدار المبني بتاريخ %@ مثبت حاليًا.";
 "phpman.version.available_for_installation" = "يمكن تثبيت هذا الإصدار.";
 "phpman.version.unavailable" = "هذه النسخة غير متاحة مؤقتًا.";
 "phpman.version.automatic_upgrade" = "سيتم تثبيت هذا الإصدار تلقائياً عن طريق ترقية إصدار أقدم.\n (سيتوفر كلا من هذا الإصدار الجديد والإصدار القديم بعد الترقية.)";
@@ -111,6 +112,35 @@
 "phpman.buttons.update" = "تحديث";
 "phpman.buttons.repair" = "إصلاح";
 "phpman.version.prerelease" = "الإصدار التجريبي";
+"phpman.version.nightly" = "بناء ليلي";
+"phpman.version.alpha" = "alpha";
+"phpman.version.beta" = "beta";
+"phpman.version.rc" = "RC";
+"phpman.version.built" = "تاريخ البناء: %@";
+"phpman.version.nightly_update" = "يتوفر إصدار nightly محدّث.";
+"phpman.version.nightly_commits" = "الالتزام المثبّت: %@
+الالتزام المتاح: %@";
+"phpman.version.pinned" = "هذه الحزمة مثبّتة على إصدار محدد في Homebrew.";
+"phpman.check.failed" = "تعذر البحث عن تحديثات PHP. حاول التحديث مجددًا.";
+"phpman.valet.checking" = "جارٍ التحقق من دعم PHP في Valet...";
+"phpman.valet.patching" = "جارٍ إضافة إصدارات PHP المطلوبة إلى Valet...";
+"phpman.valet.add.title" = "إضافة PHP %@ إلى Valet؟";
+"phpman.valet.add.description" = "لا يدرج Valet %1$@ إصدار PHP %2$@ بعد. يمكن لـ PHP Monitor إضافة PHP %2$@ إلى هذا الملف:\n%3$@";
+"phpman.valet.add.newer_valet" = "يتوفر Valet %1$@ وقد يدعم PHP %2$@ بالفعل. للتحديث، شغّل composer global update laravel/valet.";
+"phpman.valet.add.disclaimer" = "لا يضمن هذا التوافق. يزيل PHP Monitor ما أضافه عند إلغاء تثبيت PHP %@، إذا لم يتغيّر الملف منذ ذلك الحين.";
+"phpman.valet.confirm_patch.button" = "السماح بالتغيير";
+"phpman.valet.cleanup_failed" = "تمت إزالة PHP، لكن تعذرت إزالة دعم Valet المؤقت تلقائيًا.";
+"phpman.valet.failed.title" = "Valet غير جاهز لـ PHP %@";
+"phpman.valet.errors.unknown_installation" = "تعذّر التعرّف على تثبيت Valet الذي يستخدمه الأمر valet.";
+"phpman.valet.errors.unrecognized_source" = "لا يتعرّف PHP Monitor على تنسيق قائمة إصدارات PHP المدعومة في Valet داخل cli/Valet/Brew.php، لذلك لم يغيّر الملف.";
+"phpman.valet.errors.unrecognized_source_detail" = "لا يمكن لـ PHP Monitor إضافة %1$@ إلى Valet، لأنه لا يتعرّف على تنسيق قائمة إصدارات PHP المدعومة في هذا الملف:\n%2$@\n\nلاستخدام %1$@ مع Valet، أضف %3$@ إلى SUPPORTED_PHP_VERSIONS في ذلك الملف بنفسك، أو حدّث Valet عندما يضيف إصدار أحدث الدعم.";
+"phpman.valet.errors.unsupported_version" = "يمكن لـ PHP Monitor توسيع قائمة الدعم في Valet بسلاسل PHP أحدث فقط.";
+"phpman.valet.errors.source_changed" = "تغيّر Valet أثناء العملية. أوقف عمليات Composer الأخرى وحاول مرة أخرى.";
+"phpman.valet.errors.source_not_writable" = "قائمة دعم PHP في Valet غير قابلة للكتابة. لم تُجرَ أي تغييرات على القائمة.";
+"phpman.valet.errors.cancelled" = "أُلغي تغيير Valet.";
+"phpman.valet.errors.ownership_changed" = "تغيّر ملف Valet منذ أن عدّله PHP Monitor. تُركت إدخالات الدعم دون تغيير.";
+"phpman.valet.errors.prepare_failed" = "تعذّر تجهيز دعم PHP في Valet.";
+"phpman.valet.errors.restore_failed" = "تعذّرت استعادة Valet بعد فشل فحص الصياغة.";
 "phpman.steps.installing" = "تثبيت %@";
 "phpman.steps.removing" = "إزالة %@";
 "phpman.steps.reloading" = "جارٍ إعادة تحميل إصدارات PHP...";
@@ -573,6 +603,8 @@
 "warnings.invalid_shell.manual_fix" = "لإصلاح هذا بشكل دائم، اضبط صدفة تسجيل دخول صالحة (على سبيل المثال: `chsh -s %@`).";
 "warnings.files_missing.title" = "يُفْقِد تثبيت PHP لديك ملفات التكوين المطلوبة المهمة.";
 "warnings.files_missing.description" = "يجب أن توجد الملفات الإعداد الرئيسية التالية بعد تثبيت PHP:\n\n• %@\n\nعندما تكون ملفات مثل هذه مفقودة، يجب عليك التبديل إلى إصدار PHP المرتبط بتلك الملفات: قد يحل ذلك المشكلة. إذا لم يصلح هذا الأمر، يُنصح بإعادة تثبيت الإصدار(الإصدارات) المناسب من PHP عبر Homebrew مرة أخرى، مما سيستعيد الملفات الإعداد المفقودة. يمكن أن تكون ملفات الإعداد المفقودة سببًا في ظهور أخطاء '502 Bad Gateway' حتى بعد تشغيل Fix My Valet (إذا كنت تستخدم Valet).";
+"warnings.valet_pools_missing.title" = "لم يُعدّ Valet لبعض إصدارات PHP.";
+"warnings.valet_pools_missing.description" = "يحتاج Valet إلى ملف إعداد لكل إصدار PHP يخدم به المواقع. هذه الملفات مفقودة:\n\n• %@\n\nيمكن لـ PHP Monitor إنشاؤها من قالب Valet نفسه. التبديل إلى إصدار PHP ينشئ ملفه أيضًا.";
 "warnings.xdebug_conf_missing.title" = "تكوين Xdebug غير مكتمل";
 "warnings.xdebug_conf_missing.description" = "لديك Xdebug مثبتًا، لكن لا يوجد وضع محدد. هل ترغب في أن يقوم PHP Monitor بتحديث إعداداتك؟ يمكنك أيضًا إصلاح ذلك يدويًا.";
 "warnings.required_taps_missing.title" = "حزم Homebrew (taps) المطلوبة مفقودة";
@@ -720,6 +752,7 @@
 "onboarding_wizard.detail.ready.description" = "خبر سار! تم الآن تكوين نظامك بشكل صحيح. انقر على متابعة وسيعيد PHP Monitor تشغيل فحوصات بدء التشغيل. إذا كان كل شيء جيدًا، فسيظهر الرمز في شريط القوائم.";
 "onboarding_wizard.command.homebrew.title" = "شغّل هذا في TERMINAL";
 "onboarding_wizard.command.path.title" = "أضف هذا إلى .zshrc";
+"onboarding_wizard.command.path.title.fish" = "أضف هذا إلى config.fish";
 "onboarding_wizard.output.developer_tools_requested" = "تم طلب مُثبِّت أدوات التطوير. أكمل هذا التثبيت في macOS، ثم انقر على متابعة.";
 "onboarding_wizard.output.homebrew_command_copied" = "تم نسخ أمر تثبيت Homebrew. شغّله في Terminal، وأكمل التثبيت، ثم انقر على تحقق مرة أخرى.";
 "onboarding_wizard.output.step_not_resolved" = "لم تكتمل هذه الخطوة بعد. يرجى إكمالها ثم المحاولة مرة أخرى.";
@@ -728,3 +761,4 @@
 "onboarding_wizard.output.valet_admin_access_denied" = "تم رفض الوصول الإداري، لذلك تعذر متابعة إعداد Valet. انقر على تثبيت Valet للمحاولة مرة أخرى.";
 "privileged_command.reason.onboarding_valet_temporary_sudoers_install" = "تثبيت أذونات onboarding المؤقتة لـ Valet";
 "privileged_command.reason.onboarding_valet_temporary_sudoers_cleanup" = "إزالة أذونات onboarding المؤقتة لـ Valet";
+"privileged_command.reason.restore_homebrew_ownership" = "استعادة ملكية مجلدات PHP قبل أن يغيّرها Homebrew";

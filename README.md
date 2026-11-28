@@ -25,7 +25,7 @@ You can also add new domains as links, isolate sites, manage various services, a
 
 PHP Monitor is a universal application that runs natively on Apple Silicon **and** Intel-based Macs.
 
-* A user account that can administer your computer (required for setup + for some functionality, e.g. certificate generation)
+* A user account that can administer your computer (passwordless `sudo` is required for background services work, certificate generation etc.)
 * macOS 13.5 or later
 
 If your machine is still missing Homebrew, PHP, Composer, or even Apple's Command Line Tools, PHP Monitor's onboarding wizard can guide you through the initial setup on first launch.
@@ -114,12 +114,18 @@ If you're still having issues, here's a few common questions & answers, as well 
 <details>
 <summary><strong>Which versions of PHP are supported?</strong></summary>
 
-All stable and supported PHP versions are also supported by PHP Monitor. However, depending on which version of Valet you have installed, which versions of PHP that are made available for switching purposes may differ.
+All stable and supported PHP versions are also supported by PHP Monitor. When Valet is installed, the switcher reads its supported PHP versions from Valet's local `Brew.php`. Valet also accepts the PHP version that Homebrew installs as `php`, even before Valet lists that version, if PHP Monitor knows that the installed Valet major version can run it. To isolate a site with that PHP version, Valet must list it. If it is missing, PHP Monitor asks before adding it, the same way as in PHP Version Manager. If the list cannot be read, PHP Monitor uses its built-in mapping for the detected Valet major version.
 
 > **Note**
 > If you have versions of PHP installed that can be detected by PHP Monitor but is *not* supported by the currently active version of Valet, you will be alerted by an item in the menu with an exclamation mark emoji. (⚠️)
 
 Backports that are installable via PHP Monitor's **PHP Version Manager** functionality are subject to availability via [this tap](https://github.com/shivammathur/homebrew-php).
+
+PHP Version Manager labels nightly, alpha, beta and release candidate builds and shows the installed build date when PHP reports one. The main menu also labels installed pre-release builds. For nightly updates, it compares the installed source commit with the commit available in the tap. Updating a nightly reinstalls the package. Bottle rebuilds from the same source commit are not detected.
+
+Before PHP Version Manager changes an installation, it checks whether Valet lists the requested PHP series. If a newer series is missing, PHP Monitor asks before adding it to Valet's support list, and checks the PHP file for syntax errors. PHP Monitor does not update Valet itself. If a newer Valet release is known, the prompt says so, and you can update Valet with Composer first. PHP Monitor records its additions across restarts and removes them when the corresponding PHP versions are uninstalled, only if the file and Valet version still match the record. Existing entries and externally changed files are left untouched. If the support list cannot be read, PHP Monitor continues without editing Valet for PHP series known to work with the detected Valet major. A failed check stops the operation before Homebrew runs. Upgrades do not check the series that Homebrew installs as `php`, because Valet accepts it through its `php` entry. Isolating a site with that series asks for the entry when it is needed. Adding a series to this list does not guarantee compatibility with a pre-release PHP build.
+
+Updating Valet replaces its support list, including temporary entries for PHP versions that are still installed. PHP Monitor includes those versions in the next edit prompt if they still need temporary support.
 
 PHP extensions that are installable via PHP Monitor's **PHP Extension Manager** functionality are subject to availability via [this tap](https://github.com/shivammathur/homebrew-extensions).
 

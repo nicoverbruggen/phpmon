@@ -103,6 +103,7 @@
 "phpman.version.broken" = "Phiên bản này có vẻ đã bị hỏng, bạn có thể thử sửa chữa.";
 "phpman.version.has_update" = "Phiên bản %@ được cài đặt, Phiên bản %@ có sẵn.";
 "phpman.version.installed" = "Phiên bản %@ hiện đã được cài đặt.";
+"phpman.version.installed_build" = "Phiên bản được biên dịch ngày %@ hiện đã được cài đặt.";
 "phpman.version.available_for_installation" = "Phiên bản này có thể được cài đặt.";
 "phpman.version.unavailable" = "Phiên bản này tạm thời không khả dụng.";
 "phpman.version.automatic_upgrade" = "Phiên bản này sẽ được cài đặt tự động khi nâng cấp từ phiên bản cũ hơn. \n(Cả phiên bản mới này và phiên bản cũ đều sẽ có sẵn sau khi nâng cấp.)";
@@ -111,6 +112,35 @@
 "phpman.buttons.update" = "Cập nhật";
 "phpman.buttons.repair" = "Sửa chữa";
 "phpman.version.prerelease" = "Pre-release";
+"phpman.version.nightly" = "bản dựng hằng đêm";
+"phpman.version.alpha" = "alpha";
+"phpman.version.beta" = "beta";
+"phpman.version.rc" = "RC";
+"phpman.version.built" = "Ngày dựng: %@";
+"phpman.version.nightly_update" = "Có bản dựng nightly mới.";
+"phpman.version.nightly_commits" = "Commit đã cài đặt: %@
+Commit có sẵn: %@";
+"phpman.version.pinned" = "Gói này được ghim trong Homebrew.";
+"phpman.check.failed" = "Không thể kiểm tra bản cập nhật PHP. Hãy thử làm mới lại.";
+"phpman.valet.checking" = "Đang kiểm tra hỗ trợ PHP của Valet...";
+"phpman.valet.patching" = "Đang thêm các phiên bản PHP được yêu cầu vào Valet...";
+"phpman.valet.add.title" = "Thêm PHP %@ vào Valet?";
+"phpman.valet.add.description" = "Valet %1$@ chưa liệt kê PHP %2$@. PHP Monitor có thể thêm PHP %2$@ vào tệp này:\n%3$@";
+"phpman.valet.add.newer_valet" = "Valet %1$@ đã có và có thể đã hỗ trợ PHP %2$@. Để cập nhật, hãy chạy composer global update laravel/valet.";
+"phpman.valet.add.disclaimer" = "Điều này không đảm bảo tương thích. PHP Monitor sẽ xóa phần đã thêm khi bạn gỡ cài đặt PHP %@, nếu tệp chưa thay đổi kể từ đó.";
+"phpman.valet.confirm_patch.button" = "Cho phép thay đổi";
+"phpman.valet.cleanup_failed" = "PHP đã bị xóa nhưng không thể tự động xóa hỗ trợ Valet tạm thời.";
+"phpman.valet.failed.title" = "Valet chưa sẵn sàng cho PHP %@";
+"phpman.valet.errors.unknown_installation" = "Không thể xác định bản cài đặt Valet mà lệnh valet đang dùng.";
+"phpman.valet.errors.unrecognized_source" = "PHP Monitor không nhận ra định dạng danh sách phiên bản PHP được hỗ trợ của Valet trong cli/Valet/Brew.php, nên không thay đổi tệp.";
+"phpman.valet.errors.unrecognized_source_detail" = "PHP Monitor không thể thêm %1$@ vào Valet, vì không nhận ra định dạng danh sách phiên bản PHP được hỗ trợ trong tệp này:\n%2$@\n\nĐể dùng %1$@ với Valet, hãy tự thêm %3$@ vào SUPPORTED_PHP_VERSIONS trong tệp đó, hoặc cập nhật Valet khi có bản phát hành mới hơn hỗ trợ.";
+"phpman.valet.errors.unsupported_version" = "PHP Monitor chỉ có thể mở rộng danh sách hỗ trợ của Valet bằng các dòng PHP mới hơn.";
+"phpman.valet.errors.source_changed" = "Valet đã thay đổi trong lúc thực hiện. Hãy dừng các thao tác Composer khác rồi thử lại.";
+"phpman.valet.errors.source_not_writable" = "Không thể ghi vào danh sách hỗ trợ PHP của Valet. Danh sách không bị thay đổi.";
+"phpman.valet.errors.cancelled" = "Thay đổi Valet đã bị hủy.";
+"phpman.valet.errors.ownership_changed" = "Tệp của Valet đã thay đổi kể từ khi PHP Monitor chỉnh sửa. Các mục hỗ trợ được giữ nguyên.";
+"phpman.valet.errors.prepare_failed" = "Không thể chuẩn bị hỗ trợ PHP cho Valet.";
+"phpman.valet.errors.restore_failed" = "Không thể khôi phục Valet sau khi kiểm tra cú pháp thất bại.";
 "phpman.steps.installing" = "Đang cài đặt %@";
 "phpman.steps.removing" = "Đang xóa %@";
 "phpman.steps.reloading" = "Đang tải lại các phiên bản PHP...";
@@ -573,6 +603,8 @@
 "warnings.invalid_shell.manual_fix" = "Để khắc phục vĩnh viễn, hãy cấu hình một shell đăng nhập hợp lệ (ví dụ: `chsh -s %@`).";
 "warnings.files_missing.title" = "Cài đặt PHP của bạn thiếu các tệp cấu hình quan trọng yêu cầu.";
 "warnings.files_missing.description" = "Sau khi cài đặt PHP, các tệp cấu hình quan trọng sau đây nên tồn tại:\n\n• %@\n\nKhi thiếu các tệp như thế này, bạn nên chuyển sang phiên bản PHP liên quan đến các tệp đó: điều này có thể giải quyết vấn đề. Nếu điều này không khắc phục được sự cố, khuyến nghị là bạn nên cài đặt lại phiên bản PHP(s) thích hợp thông qua Homebrew một lần nữa, điều này sẽ phục hồi các tệp cấu hình đã thiếu. Thiếu các tệp cấu hình có thể là nguyên nhân khiến bạn nhận được lỗi '502 Bad Gateway', ngay cả sau khi chạy Sửa Lỗi Valet (nếu bạn đang sử dụng Valet).";
+"warnings.valet_pools_missing.title" = "Valet chưa được thiết lập cho một số phiên bản PHP.";
+"warnings.valet_pools_missing.description" = "Valet cần một tệp cấu hình cho mỗi phiên bản PHP mà nó dùng để phục vụ trang web. Các tệp sau bị thiếu:\n\n• %@\n\nPHP Monitor có thể tạo chúng từ mẫu của Valet. Chuyển sang một phiên bản PHP cũng sẽ tạo tệp của phiên bản đó.";
 "warnings.xdebug_conf_missing.title" = "Cấu hình Xdebug chưa đầy đủ";
 "warnings.xdebug_conf_missing.description" = "Bạn đã cài đặt Xdebug, nhưng không có chế độ nào được chỉ định. Bạn muốn PHP Monitor cập nhật cấu hình của bạn? Bạn cũng có thể sửa lỗi này thủ công.";
 "warnings.required_taps_missing.title" = "Thiếu các tap Homebrew bắt buộc";
@@ -720,6 +752,7 @@
 "onboarding_wizard.detail.ready.description" = "Tin tốt! Hệ thống của bạn hiện đã được cấu hình đúng cách. Nhấp vào Tiếp tục và PHP Monitor sẽ chạy lại các bước kiểm tra khởi động. Nếu mọi thứ đều ổn, biểu tượng sẽ xuất hiện trên thanh menu.";
 "onboarding_wizard.command.homebrew.title" = "CHẠY LỆNH NÀY TRONG TERMINAL";
 "onboarding_wizard.command.path.title" = "THÊM NỘI DUNG NÀY VÀO .zshrc";
+"onboarding_wizard.command.path.title.fish" = "THÊM NỘI DUNG NÀY VÀO config.fish";
 "onboarding_wizard.output.developer_tools_requested" = "Trình cài đặt công cụ phát triển đã được yêu cầu. Hãy hoàn tất việc cài đặt đó trong macOS, sau đó nhấp vào Tiếp tục.";
 "onboarding_wizard.output.homebrew_command_copied" = "Lệnh cài đặt Homebrew đã được sao chép. Hãy chạy nó trong Terminal, hoàn tất việc cài đặt, rồi nhấp vào Kiểm tra lại.";
 "onboarding_wizard.output.step_not_resolved" = "Bước này vẫn chưa được hoàn thành. Vui lòng hoàn tất bước này rồi thử lại.";
@@ -728,3 +761,4 @@
 "onboarding_wizard.output.valet_admin_access_denied" = "Quyền quản trị đã bị từ chối, vì vậy việc thiết lập Valet không thể tiếp tục. Nhấp vào Cài đặt Valet để thử lại.";
 "privileged_command.reason.onboarding_valet_temporary_sudoers_install" = "Cài đặt quyền onboarding tạm thời cho Valet";
 "privileged_command.reason.onboarding_valet_temporary_sudoers_cleanup" = "Xóa quyền onboarding tạm thời cho Valet";
+"privileged_command.reason.restore_homebrew_ownership" = "Khôi phục quyền sở hữu thư mục PHP trước khi Homebrew thay đổi chúng";

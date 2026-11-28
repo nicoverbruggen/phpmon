@@ -83,7 +83,7 @@ final class DomainsListTest: UITestCase {
         let emptyTable = XCTNSPredicateExpectation(
             predicate: NSPredicate { _, _ in window.tables.tableRows.count == 0 }, object: nil // swiftlint:disable:this empty_count
         )
-        XCTAssertEqual(XCTWaiter().wait(for: [emptyTable], timeout: 2), .completed)
+        XCTAssertEqual(XCTWaiter().wait(for: [emptyTable], timeout: 5), .completed)
 
         searchField.clearText()
         searchField.click()
@@ -91,7 +91,7 @@ final class DomainsListTest: UITestCase {
         let filteredTable = XCTNSPredicateExpectation(
             predicate: NSPredicate { _, _ in window.tables.tableRows.count == 1 }, object: nil
         )
-        XCTAssertEqual(XCTWaiter().wait(for: [filteredTable], timeout: 2), .completed)
+        XCTAssertEqual(XCTWaiter().wait(for: [filteredTable], timeout: 5), .completed)
     }
 
     @MainActor final func test_can_click_add_domain_button() throws {

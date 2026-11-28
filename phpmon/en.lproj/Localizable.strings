@@ -142,6 +142,7 @@ and restart PHP Monitor for extensions to become visible. If the problem persist
 "phpman.version.broken" = "This version appears to be broken, you can attempt repair.";
 "phpman.version.has_update" = "Version %@ installed, %@ available.";
 "phpman.version.installed" = "Version %@ is currently installed.";
+"phpman.version.installed_build" = "Version built on %@ is currently installed.";
 "phpman.version.available_for_installation" = "This version can be installed.";
 "phpman.version.unavailable" = "This version is temporarily unavailable.";
 "phpman.version.automatic_upgrade" = "This version will be automatically installed by upgrading an older version. 
@@ -151,6 +152,34 @@ and restart PHP Monitor for extensions to become visible. If the problem persist
 "phpman.buttons.update" = "Update";
 "phpman.buttons.repair" = "Repair";
 "phpman.version.prerelease" = "Pre-release";
+"phpman.version.nightly" = "nightly";
+"phpman.version.alpha" = "alpha";
+"phpman.version.beta" = "beta";
+"phpman.version.rc" = "RC";
+"phpman.version.built" = "Built: %@";
+"phpman.version.nightly_update" = "Updated nightly build available.";
+"phpman.version.nightly_commits" = "Installed commit: %@\nAvailable commit: %@";
+"phpman.version.pinned" = "This package is pinned in Homebrew.";
+"phpman.check.failed" = "Could not check for PHP updates. Try refreshing again.";
+"phpman.valet.checking" = "Checking Valet PHP support...";
+"phpman.valet.patching" = "Adding the requested PHP versions to Valet...";
+"phpman.valet.add.title" = "Add PHP %@ to Valet?";
+"phpman.valet.add.description" = "Valet %1$@ does not list PHP %2$@ yet. PHP Monitor can add PHP %2$@ to this file:\n%3$@";
+"phpman.valet.add.newer_valet" = "Valet %1$@ is available and may already support PHP %2$@. To update, run composer global update laravel/valet.";
+"phpman.valet.add.disclaimer" = "This does not guarantee compatibility. PHP Monitor removes what it added when you uninstall PHP %@, if the file has not changed since.";
+"phpman.valet.confirm_patch.button" = "Allow Change";
+"phpman.valet.cleanup_failed" = "PHP was removed, but its temporary Valet support could not be removed automatically.";
+"phpman.valet.failed.title" = "Valet is not ready for PHP %@";
+"phpman.valet.errors.unknown_installation" = "Could not identify the Valet installation that the valet command uses.";
+"phpman.valet.errors.unrecognized_source" = "PHP Monitor does not recognize the layout of Valet's list of supported PHP versions in cli/Valet/Brew.php, so it did not change the file.";
+"phpman.valet.errors.unrecognized_source_detail" = "PHP Monitor cannot add %1$@ to Valet, because it does not recognize the layout of the list of supported PHP versions in this file:\n%2$@\n\nTo use %1$@ with Valet, add %3$@ to SUPPORTED_PHP_VERSIONS in that file yourself, or update Valet once a newer release adds support.";
+"phpman.valet.errors.unsupported_version" = "PHP Monitor can only extend Valet's support list with newer PHP series.";
+"phpman.valet.errors.source_changed" = "Valet changed during the operation. Stop other Composer operations and try again.";
+"phpman.valet.errors.source_not_writable" = "Valet's PHP support list is not writable. No changes were made to the list.";
+"phpman.valet.errors.cancelled" = "The Valet change was cancelled.";
+"phpman.valet.errors.ownership_changed" = "Valet's file changed since PHP Monitor edited it. Its support entries were left untouched.";
+"phpman.valet.errors.prepare_failed" = "Could not prepare Valet PHP support.";
+"phpman.valet.errors.restore_failed" = "Could not restore Valet after its syntax check failed.";
 
 "phpman.steps.installing" = "Installing %@";
 "phpman.steps.removing" = "Removing %@";
@@ -897,6 +926,9 @@ COMMON TROUBLESHOOTING TIPS
 
 When files like these are missing, you should switch to the PHP version associated with those files: that may resolve the problem. If this doesn't fix the issue, it's recommended to reinstall the appropriate PHP version(s) via Homebrew again, which should restore the configuration files that are missing. Missing configuration files can be the reason why you get '502 Bad Gateway' errors, even after running Fix My Valet (if you are using Valet).";
 
+"warnings.valet_pools_missing.title" = "Valet is not set up for some PHP versions.";
+"warnings.valet_pools_missing.description" = "Valet needs a configuration file for each PHP version that it serves sites with. These files are missing:\n\n• %@\n\nPHP Monitor can create them from Valet's own template. Switching to a PHP version also creates its file.";
+
 "warnings.xdebug_conf_missing.title" = "Xdebug configuration is incomplete";
 "warnings.xdebug_conf_missing.description" = "You have Xdebug installed, but no mode is specified. Would you like for PHP Monitor to update your configuration? You can also fix this manually.";
 
@@ -1102,6 +1134,7 @@ PHP Monitor can update your `~/.zshrc` automatically and add these to your PATH.
 "onboarding_wizard.detail.ready.description" = "Good news! Your system is now properly configured. Click Continue and PHP Monitor will rerun its startup checks. If everything looks good, the icon will appear in the menu bar.";
 "onboarding_wizard.command.homebrew.title" = "RUN THIS IN TERMINAL";
 "onboarding_wizard.command.path.title" = "ADD THIS TO .zshrc";
+"onboarding_wizard.command.path.title.fish" = "ADD THIS TO config.fish";
 "onboarding_wizard.output.developer_tools_requested" = "The developer tools installer was requested. Finish that installation in macOS, then click Continue.";
 "onboarding_wizard.output.homebrew_command_copied" = "The Homebrew install command was copied. Run it in Terminal, complete the installation, then click Check Again.";
 "onboarding_wizard.output.step_not_resolved" = "This step has not been completed yet. Please complete it and try again.";
@@ -1113,3 +1146,4 @@ PHP Monitor can update your `~/.zshrc` automatically and add these to your PATH.
 
 "privileged_command.reason.onboarding_valet_temporary_sudoers_install" = "Install temporary Valet onboarding permissions"; // not user facing
 "privileged_command.reason.onboarding_valet_temporary_sudoers_cleanup" = "Remove temporary Valet onboarding permissions"; // not user facing
+"privileged_command.reason.restore_homebrew_ownership" = "Restore ownership of PHP folders before Homebrew changes them"; // not user facing

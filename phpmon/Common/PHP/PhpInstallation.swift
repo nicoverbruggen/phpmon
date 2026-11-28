@@ -20,7 +20,13 @@ class PhpInstallation {
 
     var iniFiles: [PhpConfigurationFile] = []
 
-    var isPreRelease: Bool = false
+    var installedVersion: String?
+
+    var buildDate: String?
+
+    var prereleaseType: PhpPrerelease? { installedVersion.flatMap(PhpPrerelease.from) }
+
+    var isPreRelease: Bool { prereleaseType != nil }
 
     var isMissingBinary: Bool = false
 
@@ -38,6 +44,20 @@ class PhpInstallation {
         }
 
         return "php@\(self.versionNumber.short)"
+    }
+
+    nonisolated static func buildDate(from output: String?) -> String? {
+        guard let line = output?.split(separator: "\n").first(where: {
+            $0.hasPrefix("PHP ") && $0.dropFirst(4).first?.isNumber == true
+        }),
+              let start = line.range(of: "(built: "),
+              let end = line[start.upperBound...].firstIndex(of: ")") else { return nil }
+        let value = line[start.upperBound..<end].trimmingCharacters(in: .whitespaces)
+        return value.isEmpty ? nil : value
+    }
+
+    nonisolated static func isPrereleaseVersion(_ version: String) -> Bool {
+        return PhpPrerelease.from(version) != nil
     }
 
     // MARK: - Detection
@@ -113,6 +133,7 @@ class PhpInstallation {
         versionNumber = VersionNumber.make(from: version)!
 
         determineVersion(probe)
+        buildDate = Self.buildDate(from: probe.healthOutput)
         determineHealth(probe)
         determineIniFiles(probe)
 
@@ -131,7 +152,7 @@ class PhpInstallation {
             }
 
             versionNumber = parsedVersion
-            isPreRelease = longVersionString.contains("-dev")
+            installedVersion = longVersionString
         } else {
             // Keep track that the `php-config` binary is missing; this often means there's a mismatch between
             // the `php` version alias and the actual installed version (e.g. you haven't upgraded `php`)
@@ -144,10 +165,11 @@ class PhpInstallation {
             return
         }
 
-        // The PHP executable did not return any output
+        // The PHP executable could not be launched or its output could not be read.
         if testCommand.isEmpty
-            || testCommand.contains("HANDLE_READ_FAILURE") {
-            Log.err("No output. PHP \(self.versionNumber.short) is not healthy!")
+            || testCommand.contains("HANDLE_READ_FAILURE")
+            || testCommand == "PHPMON_COMMAND_LAUNCH_FAILURE" {
+            Log.err("Could not probe PHP \(self.versionNumber.short). The installation is not healthy!")
             self.isHealthy = false
         }
 
@@ -169,6 +191,48 @@ class PhpInstallation {
         // See if any extensions are present in said .ini files
         probe.iniFiles.forEach { snapshot in
             iniFiles.append(PhpConfigurationFile.from(container, snapshot: snapshot))
+        }
+    }
+}
+
+nonisolated enum PhpPrerelease: String, Sendable {
+    case nightly
+    case alpha
+    case beta
+    case rc
+
+    static func from(_ version: String) -> Self? {
+        let version = version.lowercased()
+        if version.contains("dev") {
+            return .nightly
+        }
+        if version.contains("alpha") {
+            return .alpha
+        }
+        if version.contains("beta") {
+            return .beta
+        }
+        if version.contains("rc") {
+            return .rc
+        }
+        return nil
+    }
+
+    var label: String {
+        return "phpman.version.\(rawValue)".localized
+    }
+}
+
+nonisolated enum PhpReleaseStatus: Equatable, Sendable {
+    case unknown
+    case stable
+    case prerelease(PhpPrerelease?)
+
+    init(version: String) {
+        if let kind = PhpPrerelease.from(version) {
+            self = .prerelease(kind)
+        } else {
+            self = .stable
         }
     }
 }

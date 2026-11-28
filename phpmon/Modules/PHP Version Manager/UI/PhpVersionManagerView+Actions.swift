@@ -31,6 +31,9 @@ extension PhpVersionManagerView {
             return
         }
 
+        command.approveValetChange = { change in
+            await change.confirm(onWindow: WindowManager.window(for: PhpVersionManagerWC.self))
+        }
         do {
             self.setBusyStatus(true)
             try await withRefreshedHealthOnFailure {
@@ -52,6 +55,17 @@ extension PhpVersionManagerView {
                 // and mark the app as no longer busy
                 self.setBusyStatus(false)
             }
+        } catch ValetPhpSupportError.cancelled {
+            self.setBusyStatus(false)
+        } catch let error as AdminPrivilegeError {
+            self.handleAdminPrivilegeError(error)
+        } catch let error as ValetSupportPreparationError {
+            self.setBusyStatus(false)
+            self.presentErrorAlert(
+                title: "phpman.valet.failed.title".localized(error.versions.joined(separator: ", ")),
+                description: error.detail,
+                button: "generic.ok".localized
+            )
         } catch let error {
             let error = error as! BrewCommandError
             let messages = error.log.suffix(2).joined(separator: "\n")
@@ -94,7 +108,7 @@ extension PhpVersionManagerView {
     }
 
     public func uninstall(_ formula: BrewPhpFormula) async {
-        let command = RemovePhpVersionCommand(container, formula: formula.name)
+        let command = RemovePhpVersionCommand(container, formula: formula.name, version: formula.shortVersion)
 
         do {
             self.setBusyStatus(true)
@@ -112,6 +126,15 @@ extension PhpVersionManagerView {
                     }
                 }
             }
+        } catch let error as AdminPrivilegeError {
+            self.handleAdminPrivilegeError(error)
+        } catch let error as ValetSupportCleanupError {
+            self.setBusyStatus(false)
+            self.presentErrorAlert(
+                title: "phpman.valet.cleanup_failed".localized,
+                description: error.detail,
+                button: "generic.ok".localized
+            )
         } catch {
             self.setBusyStatus(false)
 
@@ -123,6 +146,18 @@ extension PhpVersionManagerView {
                 button: "generic.ok".localized
             )
         }
+    }
+
+    /// Cancelling the password dialog stops the operation quietly. Other failures are explained.
+    private func handleAdminPrivilegeError(_ error: AdminPrivilegeError) {
+        self.setBusyStatus(false)
+        guard error.kind != .userDenied else { return }
+        let key = error.getErrorMessageKey()
+        self.presentErrorAlert(
+            title: "\(key).title".localized,
+            description: "\(key).description".localized,
+            button: "generic.ok".localized
+        )
     }
 
     private func withRefreshedHealthOnFailure(_ operation: () async throws -> Void) async rethrows {
@@ -156,7 +191,7 @@ extension PhpVersionManagerView {
      */
     public func confirmUninstall(_ formula: BrewPhpFormula) async {
         // Disallow removal of the currently active version
-        if formula.installedVersion == container.phpEnvs.currentInstall?.version?.text {
+        if formula.shortVersion == container.phpEnvs.currentInstall?.version?.short {
             self.presentErrorAlert(
                 title: "phpman.uninstall_prevented.title".localized,
                 description: "phpman.uninstall_prevented.desc".localized,

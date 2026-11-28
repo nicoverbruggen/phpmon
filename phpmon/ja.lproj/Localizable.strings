@@ -103,6 +103,7 @@
 "phpman.version.broken" = "このバージョンは破損しているようです。修復を試みることができます。";
 "phpman.version.has_update" = "バージョン%@がインストール済み、%@が利用可能です。";
 "phpman.version.installed" = "バージョン%@が現在インストールされています。";
+"phpman.version.installed_build" = "%@ にビルドされたバージョンがインストールされています。";
 "phpman.version.available_for_installation" = "このバージョンはインストールできます。";
 "phpman.version.unavailable" = "このバージョンは一時的にご利用いただけません。";
 "phpman.version.automatic_upgrade" = "このバージョンは、古いバージョンをアップグレードすることで自動的にインストールされます。\n（アップグレード後、新しいバージョンと古いバージョンの両方が利用可能になります。）";
@@ -111,6 +112,35 @@
 "phpman.buttons.update" = "更新";
 "phpman.buttons.repair" = "修復";
 "phpman.version.prerelease" = "プレリリース";
+"phpman.version.nightly" = "ナイトリー";
+"phpman.version.alpha" = "alpha";
+"phpman.version.beta" = "beta";
+"phpman.version.rc" = "RC";
+"phpman.version.built" = "ビルド日時: %@";
+"phpman.version.nightly_update" = "更新された nightly ビルドがあります。";
+"phpman.version.nightly_commits" = "インストール済みのコミット: %@
+利用可能なコミット: %@";
+"phpman.version.pinned" = "このパッケージは Homebrew で固定されています。";
+"phpman.check.failed" = "PHP の更新を確認できませんでした。もう一度更新してください。";
+"phpman.valet.checking" = "Valet の PHP サポートを確認中...";
+"phpman.valet.patching" = "要求された PHP バージョンを Valet に追加中...";
+"phpman.valet.add.title" = "PHP %@ を Valet に追加しますか？";
+"phpman.valet.add.description" = "Valet %1$@ はまだ PHP %2$@ を一覧に含めていません。PHP Monitor は次のファイルに PHP %2$@ を追加できます:\n%3$@";
+"phpman.valet.add.newer_valet" = "Valet %1$@ が利用可能で、すでに PHP %2$@ に対応している可能性があります。更新するには composer global update laravel/valet を実行してください。";
+"phpman.valet.add.disclaimer" = "互換性は保証されません。PHP %@ をアンインストールすると、その間にファイルが変更されていなければ、PHP Monitor は追加した内容を削除します。";
+"phpman.valet.confirm_patch.button" = "変更を許可";
+"phpman.valet.cleanup_failed" = "PHP は削除されましたが、Valet の一時的なサポートを自動削除できませんでした。";
+"phpman.valet.failed.title" = "Valet は PHP %@ に対応する準備ができていません";
+"phpman.valet.errors.unknown_installation" = "valet コマンドが使用している Valet のインストールを特定できませんでした。";
+"phpman.valet.errors.unrecognized_source" = "PHP Monitor は cli/Valet/Brew.php にある Valet の対応 PHP バージョン一覧の形式を認識できないため、ファイルを変更しませんでした。";
+"phpman.valet.errors.unrecognized_source_detail" = "PHP Monitor は %1$@ を Valet に追加できません。次のファイルにある対応 PHP バージョン一覧の形式を認識できないためです:\n%2$@\n\nValet で %1$@ を使うには、そのファイルの SUPPORTED_PHP_VERSIONS に %3$@ を手動で追加するか、新しいリリースで対応したら Valet を更新してください。";
+"phpman.valet.errors.unsupported_version" = "PHP Monitor が Valet の対応一覧に追加できるのは、より新しい PHP シリーズだけです。";
+"phpman.valet.errors.source_changed" = "処理中に Valet が変更されました。ほかの Composer の処理を停止してから、もう一度お試しください。";
+"phpman.valet.errors.source_not_writable" = "Valet の PHP 対応一覧に書き込めません。一覧は変更されていません。";
+"phpman.valet.errors.cancelled" = "Valet の変更はキャンセルされました。";
+"phpman.valet.errors.ownership_changed" = "PHP Monitor が編集した後に Valet のファイルが変更されました。対応エントリはそのままにしています。";
+"phpman.valet.errors.prepare_failed" = "Valet の PHP 対応を準備できませんでした。";
+"phpman.valet.errors.restore_failed" = "構文チェックに失敗した後、Valet を元に戻せませんでした。";
 "phpman.steps.installing" = "%@ をインストールしています";
 "phpman.steps.removing" = "%@ を削除しています";
 "phpman.steps.reloading" = "PHP バージョンを再読み込み中…";
@@ -573,6 +603,8 @@
 "warnings.invalid_shell.manual_fix" = "これを恒久的に修正するには、有効なログインシェルを設定してください（例: `chsh -s %@`）。";
 "warnings.files_missing.title" = "重要な必須構成ファイルが欠落しています。";
 "warnings.files_missing.description" = "PHP をインストールした後、以下のキー設定ファイルが存在するはずです:\n\n• %@\n\nこのようなファイルが欠落している場合は、それらのファイルに関連付けられた PHP バージョンへ切り替えるべきです。これで問題が解決する可能性があります。もしそれでも解決しない場合は、Homebrew を使って該当する PHP バージョンを再インストールすることを推奨します。そうすれば欠落している設定ファイルが復元されるはずです。欠落した設定ファイルは、Fix My Valet（Valet を使用している場合）を実行した後でも「502 Bad Gateway」エラーの原因となります。";
+"warnings.valet_pools_missing.title" = "一部の PHP バージョンで Valet が設定されていません。";
+"warnings.valet_pools_missing.description" = "Valet は、サイトの提供に使う PHP バージョンごとに設定ファイルを必要とします。次のファイルがありません:\n\n• %@\n\nPHP Monitor は Valet のテンプレートからこれらを作成できます。PHP バージョンを切り替えても、そのファイルが作成されます。";
 "warnings.xdebug_conf_missing.title" = "Xdebug の設定が不完全です";
 "warnings.xdebug_conf_missing.description" = "Xdebug がインストールされていますが、モードが指定されていません。PHP Monitor に設定を更新させますか？手動で修正することもできます。";
 "warnings.required_taps_missing.title" = "必要な Homebrew タップが見つかりません";
@@ -720,6 +752,7 @@
 "onboarding_wizard.detail.ready.description" = "良い知らせです。システムの設定が正しく完了しました。「続ける」をクリックすると、PHP Monitor が起動チェックを再実行します。すべて問題なければ、メニューバーにアイコンが表示されます。";
 "onboarding_wizard.command.homebrew.title" = "TERMINAL でこれを実行";
 "onboarding_wizard.command.path.title" = ".zshrc にこれを追加";
+"onboarding_wizard.command.path.title.fish" = "config.fish にこれを追加";
 "onboarding_wizard.output.developer_tools_requested" = "開発ツールのインストーラが要求されました。macOS でそのインストールを完了し、「続ける」をクリックしてください。";
 "onboarding_wizard.output.homebrew_command_copied" = "Homebrew のインストールコマンドがコピーされました。Terminal で実行してインストールを完了し、その後「再確認」をクリックしてください。";
 "onboarding_wizard.output.step_not_resolved" = "このステップはまだ完了していません。完了させてからもう一度試してください。";
@@ -728,3 +761,4 @@
 "onboarding_wizard.output.valet_admin_access_denied" = "管理者アクセスが拒否されたため、Valet のセットアップを続行できませんでした。もう一度試すには「Valet をインストール」をクリックしてください。";
 "privileged_command.reason.onboarding_valet_temporary_sudoers_install" = "Valet 用の一時的なオンボーディング権限をインストール";
 "privileged_command.reason.onboarding_valet_temporary_sudoers_cleanup" = "Valet 用の一時的なオンボーディング権限を削除";
+"privileged_command.reason.restore_homebrew_ownership" = "Homebrew が変更する前に PHP フォルダの所有権を戻す";

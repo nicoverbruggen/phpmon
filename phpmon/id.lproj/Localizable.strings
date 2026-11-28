@@ -103,6 +103,7 @@
 "phpman.version.broken" = "Versi ini tampaknya rusak, Anda dapat mencoba memperbaikinya.";
 "phpman.version.has_update" = "Versi %@ terpasang, %@ tersedia.";
 "phpman.version.installed" = "Versi %@ saat ini terpasang.";
+"phpman.version.installed_build" = "Versi yang dibangun pada %@ saat ini terpasang.";
 "phpman.version.available_for_installation" = "Versi ini dapat diinstal.";
 "phpman.version.unavailable" = "Versi ini sementara tidak tersedia.";
 "phpman.version.automatic_upgrade" = "Versi ini akan dipasang secara otomatis dengan memperbarui versi lama. (Baik versi baru maupun lama akan tersedia setelah pembaruan.)";
@@ -111,6 +112,35 @@
 "phpman.buttons.update" = "Perbarui";
 "phpman.buttons.repair" = "Perbaiki";
 "phpman.version.prerelease" = "Pra-rilis";
+"phpman.version.nightly" = "nightly";
+"phpman.version.alpha" = "alpha";
+"phpman.version.beta" = "beta";
+"phpman.version.rc" = "RC";
+"phpman.version.built" = "Dibangun: %@";
+"phpman.version.nightly_update" = "Build nightly yang diperbarui tersedia.";
+"phpman.version.nightly_commits" = "Commit terinstal: %@
+Commit tersedia: %@";
+"phpman.version.pinned" = "Paket ini disematkan di Homebrew.";
+"phpman.check.failed" = "Tidak dapat memeriksa pembaruan PHP. Coba segarkan lagi.";
+"phpman.valet.checking" = "Memeriksa dukungan PHP di Valet...";
+"phpman.valet.patching" = "Menambahkan versi PHP yang diminta ke Valet...";
+"phpman.valet.add.title" = "Tambahkan PHP %@ ke Valet?";
+"phpman.valet.add.description" = "Valet %1$@ belum mencantumkan PHP %2$@. PHP Monitor dapat menambahkan PHP %2$@ ke file ini:\n%3$@";
+"phpman.valet.add.newer_valet" = "Valet %1$@ tersedia dan mungkin sudah mendukung PHP %2$@. Untuk memperbarui, jalankan composer global update laravel/valet.";
+"phpman.valet.add.disclaimer" = "Ini tidak menjamin kompatibilitas. PHP Monitor menghapus yang ditambahkannya saat Anda menghapus PHP %@, jika file belum berubah sejak itu.";
+"phpman.valet.confirm_patch.button" = "Izinkan Perubahan";
+"phpman.valet.cleanup_failed" = "PHP telah dihapus, tetapi dukungan Valet sementaranya tidak dapat dihapus secara otomatis.";
+"phpman.valet.failed.title" = "Valet belum siap untuk PHP %@";
+"phpman.valet.errors.unknown_installation" = "Tidak dapat mengenali instalasi Valet yang digunakan oleh perintah valet.";
+"phpman.valet.errors.unrecognized_source" = "PHP Monitor tidak mengenali format daftar versi PHP yang didukung Valet di cli/Valet/Brew.php, jadi file tidak diubah.";
+"phpman.valet.errors.unrecognized_source_detail" = "PHP Monitor tidak dapat menambahkan %1$@ ke Valet, karena tidak mengenali format daftar versi PHP yang didukung di file ini:\n%2$@\n\nUntuk menggunakan %1$@ dengan Valet, tambahkan sendiri %3$@ ke SUPPORTED_PHP_VERSIONS di file tersebut, atau perbarui Valet setelah rilis yang lebih baru menambahkan dukungan.";
+"phpman.valet.errors.unsupported_version" = "PHP Monitor hanya dapat memperluas daftar dukungan Valet dengan seri PHP yang lebih baru.";
+"phpman.valet.errors.source_changed" = "Valet berubah selama operasi. Hentikan operasi Composer lainnya lalu coba lagi.";
+"phpman.valet.errors.source_not_writable" = "Daftar dukungan PHP Valet tidak dapat ditulis. Tidak ada perubahan pada daftar.";
+"phpman.valet.errors.cancelled" = "Perubahan Valet dibatalkan.";
+"phpman.valet.errors.ownership_changed" = "File Valet berubah sejak PHP Monitor mengeditnya. Entri dukungannya dibiarkan tidak berubah.";
+"phpman.valet.errors.prepare_failed" = "Tidak dapat menyiapkan dukungan PHP Valet.";
+"phpman.valet.errors.restore_failed" = "Tidak dapat memulihkan Valet setelah pemeriksaan sintaks gagal.";
 "phpman.steps.installing" = "Memasang %@";
 "phpman.steps.removing" = "Menghapus %@";
 "phpman.steps.reloading" = "Memuat ulang versi PHP...";
@@ -583,6 +613,8 @@ TIPS PEMECAHAN MASALAH UMUM
 "warnings.invalid_shell.manual_fix" = "Untuk memperbaikinya secara permanen, konfigurasikan shell login yang valid (misalnya: `chsh -s %@`).";
 "warnings.files_missing.title" = "Instalasi PHP Anda tidak memiliki file konfigurasi penting yang diperlukan.";
 "warnings.files_missing.description" = "Berikut file konfigurasi kunci harus ada setelah menginstal PHP:\n\n• %@\n\nJika file seperti ini hilang, Anda sebaiknya beralih ke versi PHP yang terkait dengan file tersebut: itu mungkin menyelesaikan masalah. Jika ini tidak memperbaiki masalah, disarankan untuk memasang ulang versi PHP yang sesuai melalui Homebrew lagi, yang akan memulihkan file konfigurasi yang hilang. File konfigurasi yang hilang dapat menjadi alasan mengapa Anda mendapatkan kesalahan '502 Bad Gateway', bahkan setelah menjalankan Fix My Valet (jika Anda menggunakan Valet).";
+"warnings.valet_pools_missing.title" = "Valet belum disiapkan untuk beberapa versi PHP.";
+"warnings.valet_pools_missing.description" = "Valet memerlukan file konfigurasi untuk setiap versi PHP yang digunakannya untuk menyajikan situs. File berikut tidak ada:\n\n• %@\n\nPHP Monitor dapat membuatnya dari templat milik Valet. Beralih ke suatu versi PHP juga membuat file-nya.";
 "warnings.xdebug_conf_missing.title" = "Konfigurasi Xdebug tidak lengkap";
 "warnings.xdebug_conf_missing.description" = "Anda memiliki Xdebug terinstal, namun tidak ada mode yang ditentukan. Apakah Anda ingin PHP Monitor memperbarui konfigurasi Anda? Anda juga dapat memperbaikinya secara manual.";
 "warnings.required_taps_missing.title" = "Tap Homebrew yang diperlukan tidak ada";
@@ -730,6 +762,7 @@ TIPS PEMECAHAN MASALAH UMUM
 "onboarding_wizard.detail.ready.description" = "Kabar baik! Sistem Anda sekarang sudah dikonfigurasi dengan benar. Klik Lanjutkan dan PHP Monitor akan menjalankan kembali pemeriksaan startup-nya. Jika semuanya terlihat baik, ikon akan muncul di bilah menu.";
 "onboarding_wizard.command.homebrew.title" = "JALANKAN INI DI TERMINAL";
 "onboarding_wizard.command.path.title" = "TAMBAHKAN INI KE .zshrc";
+"onboarding_wizard.command.path.title.fish" = "TAMBAHKAN INI KE config.fish";
 "onboarding_wizard.output.developer_tools_requested" = "Penginstal alat pengembang telah diminta. Selesaikan instalasi itu di macOS, lalu klik Lanjutkan.";
 "onboarding_wizard.output.homebrew_command_copied" = "Perintah instalasi Homebrew telah disalin. Jalankan di Terminal, selesaikan instalasinya, lalu klik Periksa Lagi.";
 "onboarding_wizard.output.step_not_resolved" = "Langkah ini belum selesai. Selesaikan dulu lalu coba lagi.";
@@ -738,3 +771,4 @@ TIPS PEMECAHAN MASALAH UMUM
 "onboarding_wizard.output.valet_admin_access_denied" = "Akses administrator ditolak, sehingga penyiapan Valet tidak dapat dilanjutkan. Klik Instal Valet untuk mencoba lagi.";
 "privileged_command.reason.onboarding_valet_temporary_sudoers_install" = "Instal izin onboarding sementara untuk Valet";
 "privileged_command.reason.onboarding_valet_temporary_sudoers_cleanup" = "Hapus izin onboarding sementara untuk Valet";
+"privileged_command.reason.restore_homebrew_ownership" = "Pulihkan kepemilikan folder PHP sebelum Homebrew mengubahnya";

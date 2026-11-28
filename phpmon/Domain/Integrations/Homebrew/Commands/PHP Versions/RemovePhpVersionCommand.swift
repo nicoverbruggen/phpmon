@@ -9,6 +9,10 @@
 import Foundation
 import os
 
+nonisolated struct ValetSupportCleanupError: Error {
+    let detail: String
+}
+
 class RemovePhpVersionCommand: BrewCommand {
 
     // MARK: - Container
@@ -32,14 +36,15 @@ class RemovePhpVersionCommand: BrewCommand {
 
     init(
         _ container: Container,
-        formula: String
+        formula: String,
+        version: String? = nil
     ) {
         self.container = container
-        self.version = formula
+        self.version = version ?? formula
             .replacing("php@", with: "")
             .replacing("shivammathur/php/", with: "")
         self.formula = formula
-        self.previousPhpVersion = PhpGuard().currentVersion
+        self.previousPhpVersion = PhpGuard(container: container).currentVersion
     }
 
     nonisolated func getCommandTitle() -> String {
@@ -61,10 +66,14 @@ class RemovePhpVersionCommand: BrewCommand {
             \(container.paths.brew) remove \(formula) --force --ignore-dependencies
             """
 
+        // Homebrew cannot remove a keg with root-owned folders. Restoring ownership may stop PHP,
+        // so assume it did until it says otherwise, and start the versions in use again on failure.
+        var phpMayBeStopped = true
         do {
-            try await BrewPermissionFixer(container).fixPermissions()
+            phpMayBeStopped = try await BrewPermissionFixer(container).restoreOwnership(of: [version])
         } catch {
-            return
+            await InternalSwitcher(container).startPhpInUse(activeVersion: previousPhpVersion)
+            throw error
         }
 
         let loggedMessages = OSAllocatedUnfairLock<[String]>(initialState: [])
@@ -102,8 +111,17 @@ class RemovePhpVersionCommand: BrewCommand {
                 await MainMenu.shared.switchToPhpVersionAndWait(version, silently: true)
             }
 
+            do {
+                try await PrepareValetPhpSupportCommand(container, versions: [version]).removeOwnedSupport(shell: shell)
+            } catch {
+                throw ValetSupportCleanupError(detail: (error as? BrewCommandError)?.log.joined(separator: "\n") ?? error.localizedDescription)
+            }
+
             onProgress(.create(value: 1, title: getCommandTitle(), description: "phpman.steps.success".localized))
         } else {
+            if phpMayBeStopped {
+                await InternalSwitcher(container).startPhpInUse(activeVersion: previousPhpVersion)
+            }
             throw BrewCommandError(error: "The command failed to run correctly.", log: loggedMessages.withLock { $0 })
         }
     }

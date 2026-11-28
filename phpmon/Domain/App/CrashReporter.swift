@@ -22,6 +22,12 @@ class CrashReporter {
      it does not automatically send information. I have my own API for my crash report ingest system.
      */
     static func initialize() {
+        #if DEBUG
+        if ProcessInfo.processInfo.environment["PHPMON_TEST_CONFIGURATION"] != nil {
+            return
+        }
+        #endif
+
         if CrashReporter.isDebuggerAttached() {
             Log.err("[CrashReporter] The debugger is attached, won't start crash reporting.")
             return
@@ -34,6 +40,18 @@ class CrashReporter {
             return
         }
 
+        // Read the marker before this session can crash and write a new one.
+        let marker = movedBundleMarker
+        let crashedAfterBundleMove = takeMovedBundleMarker(marker)
+
+        // Callbacks must be set before the crash reporter is enabled.
+        var callbacks = PLCrashReporterCallbacks(
+            version: 0,
+            context: movedBundleCheck(bundle: Bundle.main.bundleURL, marker: marker),
+            handleSignal: markCrashAfterBundleMove
+        )
+        crashReporter.setCrash(&callbacks)
+
         do {
             try crashReporter.enableAndReturnError()
         } catch let error {
@@ -42,7 +60,7 @@ class CrashReporter {
 
         if crashReporter.hasPendingCrashReport() {
             Task { @MainActor in
-                CrashReporter.requestSendingCrashReport(crashReporter)
+                CrashReporter.requestSendingCrashReport(crashReporter, crashedAfterBundleMove: crashedAfterBundleMove)
             }
         }
     }
@@ -50,10 +68,20 @@ class CrashReporter {
     /**
      If a pending crash report can be sent, show an alert to the user.
      */
-    @MainActor static func requestSendingCrashReport(_ crashReporter: PLCrashReporter) {
+    @MainActor static func requestSendingCrashReport(_ crashReporter: PLCrashReporter, crashedAfterBundleMove: Bool) {
         do {
             let data = try crashReporter.loadPendingCrashReportDataAndReturnError()
             let report = try PLCrashReport(data: data)
+            guard report.hasCrashedThread else {
+                Log.warn("[CrashReporter] Discarding report with no crashed app thread.")
+                crashReporter.purgePendingCrashReport()
+                return
+            }
+            guard !crashedAfterBundleMove else {
+                Log.warn("[CrashReporter] Discarding report of a crash after the app bundle was moved.")
+                crashReporter.purgePendingCrashReport()
+                return
+            }
 
             if let text = PLCrashReportTextFormatter.stringValue(for: report, with: PLCrashReportTextFormatiOS) {
                 // Ask the user to submit the crash report

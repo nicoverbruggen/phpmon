@@ -128,8 +128,13 @@ class Valet {
             .components(separatedBy: "Laravel Valet")[1]
             .trimmingCharacters(in: .whitespaces)
 
-        // Extract the version number
-        self.version = try? VersionNumber.parse(VersionExtractor.from(versionString)!)
+        guard let extracted = VersionExtractor.from(versionString),
+              let cliVersion = try? VersionNumber.parse(extracted) else {
+            self.version = nil
+            return
+        }
+
+        self.version = await Self.resolveVersion(reportedByCli: cliVersion, container: container)
     }
 
     /**
@@ -252,7 +257,7 @@ class Valet {
      */
     public func checkForUpdates() async {
         if let currentVersion = self.version,
-            let latestVersion = try? await Packagist.getLatestStableVersion(packageName: "laravel/valet") {
+            let latestVersion = try? await Packagist.getLatestStableVersion(packageName: "laravel/valet", container: container) {
             self.latestVersion = latestVersion
 
             if latestVersion.isNewerThan(currentVersion) {
